@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-brand {
+    font-family: 'Oswald', sans-serif;
+  }
+  .font-editorial {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #111111;
+  color: #faf8f5;
+}

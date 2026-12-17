@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YES — WANT IT. OWN IT. | Streetwear & Arte de Autor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografías y estilos editoriales de YES */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      overflow-x: hidden;
+    }
+    .font-brand {
+      font-family: 'Oswald', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    ::selection {
+      background-color: #111111;
+      color: #faf8f5;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#111111]">
+
+  <!-- =====================================================================
+       1. ENCABEZADO (LOGO YES, SLOGAN, BUSCADOR, ADMIN, FAV, CARRITO)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logotipo oficial YES -->
+      <a href="#inicio" onclick="scrollToSection(event, 'inicio')" class="inline-flex items-center gap-2.5 select-none shrink-0">
+        <svg width="34" height="38" viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="22,3 40,13.5 40,34.5 22,45 4,34.5 4,13.5" stroke="#111111" stroke-width="3.2" stroke-linejoin="miter" />
+          <path d="M31 16.5L22 11.5L13 16.5L13 22L31 26.5L31 32L22 37L13 32" stroke="#111111" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter" />
+          <line x1="22" y1="3" x2="22" y2="11.5" stroke="#111111" stroke-width="2.6" />
+          <line x1="22" y1="37" x2="22" y2="45" stroke="#111111" stroke-width="2.6" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-brand text-3xl sm:text-[32px] font-bold tracking-[-0.02em] leading-[0.85] text-[#111111]">YES</span>
+          <span class="text-[8.5px] font-extrabold tracking-[0.16em] uppercase mt-1 text-[#111111]">WANT IT. OWN IT.</span>
+        </div>
+      </a>
+
+      <!-- Menú principal de navegación -->
+      <nav id="desktop-nav" class="hidden xl:flex items-center gap-6"></nav>
+
+      <!-- Acciones derechas: Buscador, Admin, Cuenta, Favoritos, Carrito -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center border border-black/20 bg-[#FAF8F5] px-3 py-1.5 w-44 lg:w-56">
+          <input
+            id="desktop-search-input"
+            type="text"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Buscar diseño o colección..."
+            aria-label="Buscar diseños y colecciones"
+            class="w-full bg-transparent text-xs focus:outline-none"
+          />
+          <button id="desktop-search-clear" onclick="clearSearch()" class="hidden text-black/60" aria-label="Limpiar búsqueda">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+          <i id="desktop-search-icon" data-lucide="search" class="w-3.5 h-3.5 text-black/60"></i>
+        </div>
+
+        <button
+          id="admin-trigger-btn"
+          onclick="handleOpenAccountOrAdmin()"
+          class="p-2 transition-colors flex items-center gap-1.5 border hover:bg-[#EDE6DC] border-transparent"
+          aria-label="Usuario administrador"
+          title="Acceso Administrador"
+        >
+          <i id="admin-trigger-icon" data-lucide="shield" class="w-4 h-4"></i>
+          <span id="admin-badge-label" class="hidden text-[10px] font-bold uppercase">Admin</span>
+        </button>
+
+        <button
+          onclick="toggleModal('account-modal', true)"
+          class="p-2 hover:bg-[#EDE6DC] transition-colors"
+          aria-label="Cuenta de usuario"
+        >
+          <i data-lucide="user" class="w-5 h-5"></i>
+        </button>
+
+        <button
+          onclick="toggleModal('favorites-modal', true)"
+          class="relative p-2 hover:bg-[#EDE6DC] transition-colors"
+          aria-label="Favoritos"
+        >
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="favorites-count-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#C85A32] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button
+          onclick="toggleModal('cart-modal', true)"
+          class="relative p-2 hover:bg-[#EDE6DC] transition-colors"
+          aria-label="Carrito de compras"
+        >
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cart-count-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#111111] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button
+          onclick="toggleMobileNav()"
+          class="xl:hidden p-2 border border-black/15"
+          aria-label="Menú móvil"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú y buscador móvil -->
+    <div id="mobile-nav" class="hidden xl:hidden bg-[#FAF8F5] border-t border-black/10 px-4 py-4 space-y-4">
+      <div class="flex items-center border border-black/20 bg-white px-3 py-2">
+        <input
+          id="mobile-search-input"
+          type="text"
+          oninput="handleSearchInput(this.value)"
+          placeholder="Buscar diseño o colección..."
+          class="w-full bg-transparent text-xs focus:outline-none"
+        />
+        <i data-lucide="search" class="w-4 h-4 text-black/60"></i>
+      </div>
+      <div id="mobile-nav-links" class="grid grid-cols-2 gap-2"></div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO PRINCIPAL ("NOT MADE TO BLEND IN." + "WANT IT. OWN IT.")
+       ===================================================================== -->
+  <section id="inicio" class="bg-[#FAF8F5] border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-black/15">
+          <span class="w-2 h-2 bg-[#1B7A8C]"></span>
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase">
+            YES · WANT IT. OWN IT. · Algodón Peruano 200g
+          </span>
+        </div>
+
+        <h1 class="font-brand text-5xl sm:text-6xl xl:text-7xl font-bold uppercase tracking-[-0.02em] leading-[0.94]">
+          NOT MADE TO
+          <span class="block text-[#C85A32]">BLEND IN.</span>
+        </h1>
+
+        <p class="text-base text-black/75 leading-relaxed max-w-md">
+          Streetwear de autor con ilustraciones originales inspiradas en Cartagena y el Caribe. Confeccionadas en algodón peruano 100% de 200 gramos con estampado DTF de alta fidelidad.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button
+            onclick="scrollToSection(event, 'tienda')"
+            class="inline-flex items-center justify-center gap-3 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-sm sm:text-base font-bold tracking-[0.14em] uppercase px-8 py-4 transition-colors"
+          >
+            <span>EXPLORAR COLECCIÓN</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button
+            onclick="scrollToSection(event, 'probador-virtual')"
+            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#EDE6DC] text-[#111111] border border-[#111111] font-brand text-sm sm:text-base font-bold tracking-[0.14em] uppercase px-7 py-4 transition-colors"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#C85A32]"></i>
+            <span>PROBADOR VIRTUAL</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="hero-showcase" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. COLECCIONES YES
+       ===================================================================== -->
+  <section id="colecciones" class="py-16 lg:py-24 bg-white border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-[#C85A32] mb-1">
+            Cápsulas & Líneas Editorial YES
+          </p>
+          <h2 class="font-brand text-4xl sm:text-5xl font-bold uppercase">
+            COLECCIONES
+          </h2>
+        </div>
+        <p class="font-editorial italic text-xl text-black/70">
+          “WANT IT. OWN IT.” — Curaduría visual nacida en Cartagena.
+        </p>
+      </div>
+
+      <div id="collections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. TIENDA / CATÁLOGO CON FILTROS, COLORES, TALLAS Y PRECIOS EDITABLES
+       ===================================================================== -->
+  <section id="tienda" class="py-16 lg:py-24 bg-[#FAF8F5] border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-[#1B7A8C] mb-1">
+            Catálogo Oficial · 100% Algodón Peruano 200g
+          </p>
+          <h2 class="font-brand text-4xl sm:text-5xl font-bold uppercase">
+            TIENDA YES
+          </h2>
+        </div>
+        <p class="text-xs text-black/70 flex items-center gap-1.5 bg-white px-3.5 py-2 border border-black/12">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#C85A32]"></i>
+          <span>Precio editable directamente en cada tarjeta</span>
+        </p>
+      </div>
+
+      <!-- Filtros de Colección -->
+      <div id="collection-filters" class="flex flex-wrap items-center gap-2 pb-4 border-b border-black/10"></div>
+
+      <!-- Filtros de Silueta -->
+      <div id="silhouette-filters" class="flex flex-wrap items-center gap-2 py-4 border-b border-black/10"></div>
+
+      <!-- Filtros de Color y Talla -->
+      <div class="flex flex-wrap items-center justify-between gap-4 py-4 mb-8 bg-white px-4 border border-black/10">
+        <div id="color-filters" class="flex flex-wrap items-center gap-2"></div>
+        <div id="size-filters" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. PROBADOR VIRTUAL INTERACTIVO ("PROBADOR VIRTUAL – VÍSTETE CON ARTE")
+       ===================================================================== -->
+  <section id="probador-virtual" class="py-16 lg:py-24 bg-white border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-[#C85A32] mb-1">
+            Estudio Interactivo YES · Simulación Realista 200g
+          </p>
+          <h2 class="font-brand text-4xl sm:text-5xl font-bold uppercase">
+            PROBADOR VIRTUAL – VÍSTETE CON ARTE
+          </h2>
+        </div>
+        <button
+          onclick="toggleModal('fullscreen-preview-modal', true); renderFullscreenPreview();"
+          class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FAF8F5] hover:bg-[#EDE6DC] border border-black/20 font-brand text-xs font-bold uppercase tracking-[0.12em]"
+        >
+          <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          <span>VISUALIZAR RESULTADO</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- ÁREA IZQUIERDA: SELECCIÓN DE DISEÑOS -->
+        <div class="lg:col-span-5 bg-[#FAF8F5] border border-black/15 p-5 space-y-5">
+          <div class="flex items-center justify-between border-b border-black/10 pb-3">
+            <h3 class="font-brand text-xl font-bold uppercase">1. SELECCIÓN DE DISEÑOS</h3>
+            <button
+              onclick="cycleStudioDesign()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#EDE6DC] border border-black/20 text-[11px] font-bold uppercase"
+            >
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#C85A32]"></i>
+              <span>Cambiar diseño</span>
+            </button>
+          </div>
+
+          <div id="studio-designs-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3"></div>
+
+          <!-- Carga de diseño propio -->
+          <div class="pt-3 border-t border-black/10">
+            <input id="custom-design-file" type="file" accept="image/*" onchange="handleCustomStudioUpload(event)" class="hidden" />
+            <button
+              type="button"
+              onclick="document.getElementById('custom-design-file').click()"
+              class="w-full py-2.5 px-4 bg-white hover:bg-[#EDE6DC] border border-dashed border-black/35 text-xs font-bold flex items-center justify-center gap-2"
+            >
+              <i data-lucide="upload" class="w-4 h-4 text-[#1B7A8C]"></i>
+              <span>Subir diseño propio para probar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ÁREA DERECHA: PROBADOR Y CONTROLES -->
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-6 bg-[#FAF8F5] border border-black/15 p-5">
+          <div class="md:col-span-7">
+            <div id="studio-canvas-container" class="border border-black/15 bg-white shadow-sm overflow-hidden"></div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1B7A8C]">Diseño Seleccionado</p>
+                <h4 id="studio-selected-title" class="font-brand text-xl font-bold uppercase mt-0.5"></h4>
+                <p id="studio-selected-price" class="text-sm font-bold text-[#C85A32]"></p>
+              </div>
+
+              <!-- Modelo Femenino / Masculino -->
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-[0.12em] text-black/65 mb-1.5">Modelo</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    id="studio-model-male"
+                    onclick="setStudioModel('male')"
+                    class="py-2 text-xs font-bold uppercase border"
+                  >
+                    Masculino
+                  </button>
+                  <button
+                    id="studio-model-female"
+                    onclick="setStudioModel('female')"
+                    class="py-2 text-xs font-bold uppercase border"
+                  >
+                    Femenino
+                  </button>
+                </div>
+              </div>
+
+              <!-- Vista Frontal / Posterior -->
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-[0.12em] text-black/65 mb-1.5">Vista de prenda</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    id="studio-view-front"
+                    onclick="setStudioViewSide('front')"
+                    class="py-2 text-xs font-bold uppercase border"
+                  >
+                    Frontal
+                  </button>
+                  <button
+                    id="studio-view-back"
+                    onclick="setStudioViewSide('back')"
+                    class="py-2 text-xs font-bold uppercase border"
+                  >
+                    Posterior
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selector de color -->
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-[0.12em] text-black/65 mb-1.5">
+                  Color: <span id="studio-color-name" class="text-[#111111]"></span>
+                </label>
+                <div id="studio-color-swatches" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Selector de talla -->
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-[0.12em] text-black/65 mb-1.5">Talla</label>
+                <div id="studio-size-buttons" class="grid grid-cols-4 gap-1.5"></div>
+              </div>
+
+              <!-- Tamaño y posición del estampado -->
+              <div class="space-y-2.5 pt-2 border-t border-black/10">
+                <div>
+                  <div class="flex justify-between text-[10px] font-bold uppercase text-black/65">
+                    <span>Tamaño estampado</span>
+                    <span id="studio-scale-label">100%</span>
+                  </div>
+                  <input
+                    id="studio-scale-slider"
+                    type="range"
+                    min="0.7"
+                    max="1.35"
+                    step="0.05"
+                    value="1"
+                    oninput="setStudioPrintScale(parseFloat(this.value))"
+                    class="w-full accent-[#111111]"
+                  />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] font-bold uppercase text-black/65">
+                    <span>Posición vertical</span>
+                    <span id="studio-posy-label">0px</span>
+                  </div>
+                  <input
+                    id="studio-posy-slider"
+                    type="range"
+                    min="-35"
+                    max="35"
+                    step="2"
+                    value="0"
+                    oninput="setStudioPrintPosY(parseInt(this.value, 10))"
+                    class="w-full accent-[#111111]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <button
+              onclick="addStudioSelectionToCart()"
+              class="w-full py-3.5 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase transition-colors flex items-center justify-center gap-2"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>AÑADIR AL CARRITO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. GALERÍA DE MODELOS REALES YES (DINÁMICA Y EDITABLE DESDE ADMIN)
+       ===================================================================== -->
+  <section id="modelos-yes" class="py-16 lg:py-20 bg-[#FAF8F5] border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-[#C85A32] mb-1">
+            Campaña & Talento · YES Streetwear
+          </p>
+          <h2 id="models-section-title" class="font-brand text-3xl sm:text-4xl font-bold uppercase">
+            MODELOS DE CAMPAÑA
+          </h2>
+        </div>
+        <p class="text-xs text-black/70 max-w-md">
+          Fotografías reales de modelos masculinos y femeninos vistiendo camisetas YES de algodón peruano 200g.
+        </p>
+      </div>
+      <div id="models-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. IDENTIDAD ARTÍSTICA & HISTORIA DE CARTAGENA
+       ===================================================================== -->
+  <section id="identidad-artistica" class="py-16 lg:py-24 bg-white border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold tracking-[0.22em] uppercase text-[#C85A32]">
+          Identidad Artística & Cultura Cartagenera
+        </span>
+        <h2 class="font-brand text-4xl sm:text-5xl font-bold uppercase leading-[0.98]">
+          DONDE EL STREETWEAR ENCUENTRA LA ILUSTRACIÓN DE AUTOR
+        </h2>
+        <p class="text-base text-black/75 leading-relaxed">
+          Nacida con el pulso vibrante de <strong>Cartagena</strong> y el Caribe, <strong>YES</strong> transforma ilustraciones originales de autor en prendas de moda urbana sobre <strong>100% algodón peruano de 200 gramos</strong> con estampado <strong>DTF</strong> de alta resistencia.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div class="p-4 bg-[#FAF8F5] border border-black/12">
+            <i data-lucide="layers" class="w-4 h-4 text-[#C85A32] mb-2"></i>
+            <h3 class="font-brand text-sm font-bold uppercase">Algodón Peruano 200g</h3>
+            <p class="text-xs text-black/65 mt-1">Densidad firme, suavidad y caída estructurada.</p>
+          </div>
+          <div class="p-4 bg-[#FAF8F5] border border-black/12">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#1B7A8C] mb-2"></i>
+            <h3 class="font-brand text-sm font-bold uppercase">Estampado DTF</h3>
+            <p class="text-xs text-black/65 mt-1">Colores vivos y detalle fiel al arte original.</p>
+          </div>
+          <div class="p-4 bg-[#FAF8F5] border border-black/12">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#111111] mb-2"></i>
+            <h3 class="font-brand text-sm font-bold uppercase">Edición YES</h3>
+            <p class="text-xs text-black/65 mt-1">Diseños exclusivos con identidad propia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="artworks-showcase-grid" class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. NEWSLETTER & FOOTER OFICIAL YES
+       ===================================================================== -->
+  <footer class="bg-[#111111] text-[#FAF8F5]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 border-b border-white/10">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="inline-flex items-center gap-2.5">
+          <svg width="32" height="36" viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="22,3 40,13.5 40,34.5 22,45 4,34.5 4,13.5" stroke="#FAF8F5" stroke-width="3.2" />
+            <path d="M31 16.5L22 11.5L13 16.5L13 22L31 26.5L31 32L22 37L13 32" stroke="#FAF8F5" stroke-width="3.2" stroke-linecap="square" />
+          </svg>
+          <div>
+            <span class="font-brand text-2xl font-bold block leading-none">YES</span>
+            <span class="text-[8px] font-bold tracking-[0.16em] uppercase text-white/70">WANT IT. OWN IT.</span>
+          </div>
+        </div>
+        <p class="text-xs text-white/70 max-w-sm leading-relaxed">
+          Moda urbana e ilustraciones originales de autor desde Cartagena, Colombia. Algodón peruano 100% de 200 gramos y estampado DTF.
+        </p>
+        <div class="flex items-center gap-4 text-xs text-white/80">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#F2B705]"></i> Cartagena, Colombia</span>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#F2B705]">Instagram</a>
+          <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-[#F2B705]">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col justify-center">
+        <h3 class="font-brand text-2xl font-bold uppercase mb-2">SUSCRÍBETE A NOVEDADES</h3>
+        <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2 max-w-lg">
+          <input
+            id="newsletter-email-input"
+            type="email"
+            required
+            placeholder="tu@correo.com"
+            class="flex-1 px-4 py-3 bg-white/10 border border-white/20 text-xs text-white placeholder:text-white/50 focus:outline-none focus:border-[#F2B705]"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 bg-[#F2B705] hover:bg-[#C85A32] text-[#111111] hover:text-white font-brand text-xs font-bold tracking-[0.14em] uppercase transition-colors"
+          >
+            UNIRME
+          </button>
+        </form>
+        <p id="newsletter-feedback" class="hidden text-xs text-[#F2B705] mt-2 font-semibold">
+          ¡Listo! Quedaste registrado para los lanzamientos de YES.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/60">
+      <span>© <span id="current-year"></span> YES — WANT IT. OWN IT. Todos los derechos reservados.</span>
+      <span>Políticas de compra · Envíos y devoluciones · Atención al cliente</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: ACCESO ADMINISTRADOR (CONTRASEÑA: Acua1609)
+       ===================================================================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4" onclick="toggleModal('admin-login-modal', false)">
+    <div class="bg-white max-w-md w-full p-6 border border-black/20 shadow-2xl space-y-5" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-black/10 pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="lock" class="w-5 h-5 text-[#C85A32]"></i>
+          <h3 class="font-brand text-xl font-bold uppercase">ACCESO ADMINISTRADOR YES</h3>
+        </div>
+        <button onclick="toggleModal('admin-login-modal', false)" aria-label="Cerrar login administrador">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-black/70 leading-relaxed">
+        Ingresa la contraseña de administrador para agregar o editar productos, ilustraciones y modelos de campaña en tiempo real.
+      </p>
+
+      <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-[0.12em] mb-1.5">
+            Contraseña de Administrador
+          </label>
+          <input
+            id="admin-password-input"
+            type="password"
+            required
+            oninput="document.getElementById('admin-auth-error').classList.add('hidden')"
+            placeholder="Ingresa la contraseña..."
+            class="w-full px-3.5 py-2.5 border border-black/25 bg-[#FAF8F5] text-sm focus:outline-none focus:border-[#111111]"
+          />
+          <p id="admin-auth-error" class="hidden text-xs font-semibold text-[#C85A32] mt-1.5">
+            Contraseña incorrecta. Verifica e inténtalo de nuevo.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase transition-colors flex items-center justify-center gap-2"
+        >
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>INICIAR SESIÓN ADMINISTRADOR</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: PANEL ADMINISTRADOR (AGREGAR / EDITAR PRODUCTOS Y MODELOS)
+       ===================================================================== -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" onclick="toggleModal('admin-panel-modal', false)">
+    <div class="bg-white max-w-6xl w-full border border-black/25 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-5 py-4 bg-[#111111] text-[#FAF8F5] flex flex-wrap items-center justify-between gap-3 border-b border-white/15">
+        <div class="flex items-center gap-3">
+          <span class="p-2 bg-[#C85A32] text-white">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <h3 class="font-brand text-xl font-bold uppercase tracking-[0.06em]">
+              PANEL ADMINISTRADOR · YES STREETWEAR
+            </h3>
+            <p id="admin-panel-counts" class="text-[11px] text-white/70"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="admin-tab-products-btn"
+            type="button"
+            onclick="switchAdminTab('products')"
+            class="px-3.5 py-2 font-brand text-xs font-bold uppercase tracking-[0.1em] flex items-center gap-1.5 border bg-[#F2B705] text-[#111111] border-[#F2B705]"
+          >
+            <i data-lucide="package-plus" class="w-3.5 h-3.5"></i>
+            <span>Productos</span>
+          </button>
+          <button
+            id="admin-tab-models-btn"
+            type="button"
+            onclick="switchAdminTab('models')"
+            class="px-3.5 py-2 font-brand text-xs font-bold uppercase tracking-[0.1em] flex items-center gap-1.5 border bg-transparent text-white border-white/25 hover:border-white"
+          >
+            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+            <span>Modelos</span>
+          </button>
+          <button
+            type="button"
+            onclick="handleAdminLogout()"
+            class="px-3 py-2 bg-white/10 hover:bg-[#C85A32] text-white font-brand text-xs font-bold uppercase flex items-center gap-1"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Salir</span>
+          </button>
+          <button
+            type="button"
+            onclick="toggleModal('admin-panel-modal', false)"
+            aria-label="Cerrar panel administrador"
+            class="p-2 hover:bg-white/10"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-panel-body" class="flex-1 overflow-y-auto p-5 sm:p-6 bg-[#FAF8F5]"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: DETALLE DE PRODUCTO (VISTA FRONTAL / POSTERIOR)
+       ===================================================================== -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" onclick="toggleModal('product-detail-modal', false)">
+    <div id="product-detail-content" class="bg-white max-w-4xl w-full border border-black/20 shadow-2xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: CARRITO, FAVORITOS, CUENTA Y VISTA AMPLIADA
+       ===================================================================== -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex justify-end" onclick="toggleModal('cart-modal', false)">
+    <div id="cart-drawer-content" class="bg-white w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div id="favorites-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex justify-end" onclick="toggleModal('favorites-modal', false)">
+    <div id="favorites-drawer-content" class="bg-white w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div id="account-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onclick="toggleModal('account-modal', false)">
+    <div class="bg-white max-w-sm w-full p-6 border border-black/20 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <span class="font-brand text-2xl font-bold uppercase">YES · WANT IT. OWN IT.</span>
+        <button onclick="toggleModal('account-modal', false)" aria-label="Cerrar cuenta">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="account-summary-text" class="text-xs text-black/75 leading-relaxed"></p>
+      <button
+        onclick="toggleModal('account-modal', false); scrollToSection(event, 'probador-virtual');"
+        class="w-full py-2.5 bg-[#111111] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase"
+      >
+        IR AL PROBADOR VIRTUAL
+      </button>
+    </div>
+  </div>
+
+  <div id="fullscreen-preview-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="toggleModal('fullscreen-preview-modal', false)">
+    <div class="relative max-w-lg w-full bg-white p-3 border border-black/20 shadow-2xl" onclick="event.stopPropagation()">
+      <button
+        onclick="toggleModal('fullscreen-preview-modal', false)"
+        aria-label="Cerrar vista ampliada"
+        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-white border border-black/20 flex items-center justify-center shadow-md z-30"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="fullscreen-preview-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 bg-[#111111] text-white px-5 py-3 shadow-xl border-l-4 border-[#F2B705] text-xs font-semibold flex items-center gap-2">
+    <i data-lucide="sparkles" class="w-4 h-4 text-[#F2B705]"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    /**
+     * ======================================================================
+     * DATOS BASE DE LA TIENDA YES (COLORES, TALLAS, COLECCIONES, DISEÑOS)
+     * ======================================================================
+     */
+    const ADMIN_PASSCODE = 'Acua1609';
+
+    const SHIRT_COLORS = [
+      { id: 'negro', name: 'Negro Carbón', hex: '#141416', isDark: true },
+      { id: 'blanco', name: 'Blanco Puro', hex: '#FFFFFF', isDark: false },
+      { id: 'marfil', name: 'Marfil Editorial', hex: '#FAF8F5', isDark: false },
+      { id: 'arena', name: 'Arena Cartagena', hex: '#EDE6DC', isDark: false },
+      { id: 'gris', name: 'Gris Urbano', hex: '#8A8D91', isDark: true },
+      { id: 'verde', name: 'Verde Caribe', hex: '#1D6B52', isDark: true },
+      { id: 'azul', name: 'Azul Petróleo', hex: '#164E6B', isDark: true }
+    ];
+
+    const SIZES = ['S', 'M', 'L', 'XL'];
+
+    const COLLECTIONS = [
+      'Todos',
+      'Colección Cartagena',
+      'Colección Premium',
+      'Colección Oversize',
+      'Colección Nativa',
+      'Colección Tropical'
+    ];
+
+    const SILHOUETTE_FILTERS = [
+      { id: 'all', label: 'Todas las siluetas' },
+      { id: 'masculinas', label: 'Camisetas Masculinas' },
+      { id: 'femeninas', label: 'Camisetas Femeninas' },
+      { id: 'unisex', label: 'Camisetas Unisex' },
+      { id: 'exclusivos', label: 'Diseños Exclusivos' },
+      { id: 'nuevos', label: 'Nuevos Lanzamientos' }
+    ];
+
+    const COLLECTION_CARDS = [
+      {
+        id: 'col-cartagena',
+        filterValue: 'Colección Cartagena',
+        name: 'Colección Cartagena',
+        subtitle: 'Arquitectura colonial, cúpulas, balcones y contrastes urbanos.',
+        description: 'Piezas editoriales que reinterpretan la geometría colonial y la luz del Caribe con impresión DTF de alta definición.',
+        modelType: 'male',
+        colorId: 'negro',
+        designId: 'cartagena-mask'
+      },
+      {
+        id: 'col-premium',
+        filterValue: 'Colección Premium',
+        name: 'Colección Premium',
+        subtitle: 'Algodón peruano 200g de tacto sedoso y acabados de alta costura.',
+        description: 'Ediciones de autor centradas en tipografía gráfica, contraste y durabilidad textil superior.',
+        modelType: 'female',
+        colorId: 'negro',
+        designId: 'winged-heart'
+      },
+      {
+        id: 'col-oversize',
+        filterValue: 'Colección Oversize',
+        name: 'Colección Oversize',
+        subtitle: 'Caída amplia, hombros caídos y presencia streetwear contemporánea.',
+        description: 'Cortes urbanos estructurados con estampados de gran impacto visual sobre tejido pesado de 200 gramos.',
+        modelType: 'male',
+        colorId: 'arena',
+        designId: 'fearless'
+      },
+      {
+        id: 'col-nativa',
+        filterValue: 'Colección Nativa',
+        name: 'Colección Nativa',
+        subtitle: 'Identidad afrocaribeña contemporánea y retratos de autor.',
+        description: 'Ilustraciones originales de profunda fuerza expresiva celebrando la memoria y presencia del Caribe.',
+        modelType: 'female',
+        colorId: 'marfil',
+        designId: 'nativa'
+      },
+      {
+        id: 'col-tropical',
+        filterValue: 'Colección Tropical',
+        name: 'Colección Tropical',
+        subtitle: 'Sol, brisa marina y botánica caribeña con estética sofisticada.',
+        description: 'Composiciones vibrantes equilibradas sobre bases limpias en negro, blanco, marfil y arena.',
+        modelType: 'female',
+        colorId: 'negro',
+        designId: 'sol-mar-arena'
+      }
+    ];
+
+    const NAV_LINKS = [
+      { label: 'DESCUENTOS', filter: 'Todos', badge: '-15%' },
+      { label: 'LO MÁS NUEVO', filter: 'Colección Cartagena' },
+      { label: 'CAMISETAS', filter: 'Todos' },
+      { label: 'TOPS', filter: 'Colección Tropical' },
+      { label: 'PANTALONES', filter: 'Colección Oversize' },
+      { label: 'HOGAR', filter: 'Colección Nativa' },
+      { label: 'ACCESORIOS', filter: 'Colección Premium' }
+    ];
+
+    const DESIGN_META = [
+      { id: 'cartagena-mask', title: 'Cartagena Máscara Geométrica', collection: 'Colección Cartagena', price: 112000 },
+      { id: 'nativa', title: 'Nativa', collection: 'Colección Nativa', price: 105000 },
+      { id: 'cartagena-skyline', title: 'Cartagena Colonial Skyline', collection: 'Colección Cartagena', price: 95000 },
+      { id: 'sol-mar-arena', title: 'Sol, Mar y Arena', collection: 'Colección Tropical', price: 108000 },
+      { id: 'palenquera', title: 'Palenquera del Caribe', collection: 'Colección Nativa', price: 110000 },
+      { id: 'the-moon', title: 'The Moon Is Magic Here', collection: 'Colección Cartagena', price: 98000 },
+      { id: 'winged-heart', title: 'Fly Where You Feel Alive', collection: 'Colección Premium', price: 115000 },
+      { id: 'fearless', title: 'Fearless', collection: 'Colección Oversize', price: 118000 }
+    ];
+
+    let modelsList = [
+      {
+        id: 'model-cartagena-male',
+        name: 'Mateo · Cartagena Editorial',
+        gender: 'male',
+        role: 'Campaña Urbana Cartagena · Calle Colonial',
+        bio: 'Modelo masculino adulto fotografiado con luz natural en calles coloniales de Cartagena vistiendo algodón peruano 200g.',
+        photoUrl: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photograph%20of%20real%20adult%20black%20man%20with%20short%20curly%20hair%20and%20light%20beard%20leaning%20against%20warm%20ochre%20colonial%20wall%20in%20Cartagena%20wearing%20charcoal%20black%20cotton%20tshirt%20natural%20sunlight%20realistic%20hands%20and%20fabric%20folds?width=900&height=1200&nologo=true',
+        featuredDesignId: 'cartagena-mask',
+        defaultColorId: 'negro'
+      },
+      {
+        id: 'model-cartagena-female',
+        name: 'Valentina · Brisa Colonial',
+        gender: 'female',
+        role: 'Campaña Exterior Cartagena · Balcones y Buganvillas',
+        bio: 'Modelo femenina adulta en recorrido editorial por Cartagena luciendo prendas YES de silueta clásica y algodón 200g.',
+        photoUrl: 'https://image.pollinations.ai/prompt/editorial%20fashion%20portrait%20of%20real%20adult%20woman%20in%20Cartagena%20colonial%20street%20with%20bougainvillea%20and%20wooden%20balcony%20wearing%20cream%20cotton%20tshirt%20and%20canvas%20tote%20bag%20natural%20lighting?width=900&height=1200&nologo=true',
+        featuredDesignId: 'the-moon',
+        defaultColorId: 'marfil'
+      },
+      {
+        id: 'model-studio-female',
+        name: 'Camila · Estudio YES',
+        gender: 'female',
+        role: 'Editorial de Estudio · Moda Urbana Contemporánea',
+        bio: 'Retrato fotográfico de estudio con iluminación limpia y denim urbano resaltando los estampados originales YES.',
+        photoUrl: 'https://image.pollinations.ai/prompt/editorial%20studio%20fashion%20photograph%20of%20real%20adult%20latina%20woman%20with%20dark%20tied%20hair%20and%20small%20gold%20hoop%20earrings%20wearing%20black%20crewneck%20tshirt%20and%20medium%20blue%20denim%20jeans%20against%20clean%20light%20gray%20studio%20backdrop%20natural%20skin%20texture%20no%20illustration?width=900&height=1200&nologo=true',
+        featuredDesignId: 'winged-heart',
+        defaultColorId: 'negro'
+      },
+      {
+        id: 'model-warm-female',
+        name: 'Sofía · Sol del Caribe',
+        gender: 'female',
+        role: 'Editorial Cálida · Colección Nativa & Tropical',
+        bio: 'Retrato editorial de luz cálida en espacio arquitectónico caribeño con prendas de algodón peruano de 200 gramos.',
+        photoUrl: 'https://image.pollinations.ai/prompt/warm%20editorial%20portrait%20of%20real%20adult%20latina%20woman%20with%20long%20brown%20hair%20and%20gold%20hoop%20earrings%20seated%20against%20textured%20cream%20wall%20with%20green%20monstera%20leaf%20wearing%20black%20cotton%20tshirt%20and%20blue%20jeans%20natural%20sunlight?width=900&height=1200&nologo=true',
+        featuredDesignId: 'palenquera',
+        defaultColorId: 'negro'
+      }
+    ];
+
+    let products = [
+      {
+        id: 'prod-mask',
+        name: 'Cartagena Máscara Geométrica',
+        designId: 'cartagena-mask',
+        collection: 'Colección Cartagena',
+        silhouettes: ['masculinas', 'unisex', 'exclusivos'],
+        tag: 'CARTAGENA',
+        price: 112000,
+        defaultColor: 'negro',
+        defaultModel: 'male',
+        backDesignId: null,
+        description: 'Camiseta de algodón peruano 100% de 200 gramos con estampado DTF de alta densidad inspirado en la arquitectura colonial de Cartagena y geometría contemporánea.',
+        modelId: 'model-cartagena-male',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      {
+        id: 'prod-nativa',
+        name: 'Nativa',
+        designId: 'nativa',
+        collection: 'Colección Nativa',
+        silhouettes: ['femeninas', 'unisex', 'exclusivos'],
+        tag: 'EXCLUSIVO',
+        price: 105000,
+        defaultColor: 'marfil',
+        defaultModel: 'female',
+        backDesignId: null,
+        description: 'Ilustración original Nativa sobre tejido de algodón peruano 200g con acabado mate DTF que respeta la textura natural del hilo.',
+        modelId: 'model-cartagena-female',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      {
+        id: 'prod-skyline',
+        name: 'Cartagena Colonial Skyline',
+        designId: 'cartagena-skyline',
+        collection: 'Colección Cartagena',
+        silhouettes: ['masculinas', 'unisex'],
+        tag: 'CARTAGENA',
+        price: 95000,
+        defaultColor: 'arena',
+        defaultModel: 'male',
+        backDesignId: null,
+        description: 'Composición urbana minimalista con silueta colonial, palmera y trazo caligráfico Cartagena en algodón peruano 200g.',
+        modelId: 'model-cartagena-male',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      {
+        id: 'prod-sol-mar',
+        name: 'Sol, Mar y Arena',
+        designId: 'sol-mar-arena',
+        collection: 'Colección Tropical',
+        silhouettes: ['femeninas', 'nuevos'],
+        tag: 'TROPICAL',
+        price: 108000,
+        defaultColor: 'negro',
+        defaultModel: 'female',
+        backDesignId: null,
+        description: 'Estampado DTF de alta resolución con flor de cayena, follaje y tipografía SOL MAR ARENA sobre 100% algodón peruano de 200g.',
+        modelId: 'model-cartagena-female',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      {
+        id: 'prod-palenquera',
+        name: 'Palenquera del Caribe',
+        designId: 'palenquera',
+        collection: 'Colección Nativa',
+        silhouettes: ['femeninas', 'exclusivos', 'nuevos'],
+        tag: 'EDICIÓN DE AUTOR',
+        price: 110000,
+        defaultColor: 'negro',
+        defaultModel: 'female',
+        backDesignId: null,
+        description: 'Ilustración editorial de autor sobre algodón peruano de 200 gramos con colores intensos, sol cálido y mar Caribe.',
+        modelId: 'model-warm-female',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      {
+        id: 'prod-moon',
+        name: 'The Moon Is Magic Here',
+        designId: 'the-moon',
+        collection: 'Colección Cartagena',
+        silhouettes: ['femeninas', 'unisex'],
+        tag: 'CLÁSICO YES',
+        price: 98000,
+        defaultColor: 'blanco',
+        defaultModel: 'female',
+        backDesignId: null,
+        description: 'Diseño emblemático de YES con contraste lunar y flor roja sobre camiseta de algodón peruano 200g con costuras reforzadas.',
+        modelId: 'model-studio-female',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      {
+        id: 'prod-heart',
+        name: 'Fly Where You Feel Alive',
+        designId: 'winged-heart',
+        collection: 'Colección Premium',
+        silhouettes: ['femeninas', 'unisex', 'exclusivos'],
+        tag: 'PREMIUM 200G',
+        price: 115000,
+        defaultColor: 'negro',
+        defaultModel: 'female',
+        backDesignId: 'winged-heart',
+        description: 'Corazón alado con textura editorial y mensaje FLY WHERE YOU FEEL ALIVE sobre algodón peruano peinado de 200g.',
+        modelId: 'model-studio-female',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      {
+        id: 'prod-fearless',
+        name: 'Fearless',
+        designId: 'fearless',
+        collection: 'Colección Oversize',
+        silhouettes: ['masculinas', 'unisex', 'nuevos'],
+        tag: 'OVERSIZE 200G',
+        price: 118000,
+        defaultColor: 'negro',
+        defaultModel: 'male',
+        backDesignId: 'cartagena-mask',
+        description: 'Silueta urbana con estampado geométrico de alto contraste FEARLESS y confección en algodón peruano de 200 gramos.',
+        modelId: 'model-cartagena-male',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      }
+    ];
+
+    /**
+     * ======================================================================
+     * ESTADO INTERACTIVO DE LA APLICACIÓN
+     * ======================================================================
+     */
+    const state = {
+      selectedCollection: 'Todos',
+      selectedSilhouette: 'all',
+      selectedColorFilter: 'all',
+      selectedSizeFilter: 'all',
+      searchQuery: '',
+      cardSelections: {},
+      editingPriceId: null,
+      tempPriceValue: '',
+      studioDesignId: 'cartagena-mask',
+      studioColorId: 'negro',
+      studioSize: 'M',
+      studioModel: 'male',
+      studioViewSide: 'front',
+      printScale: 1.0,
+      printOffsetY: 0,
+      customImageUrl: null,
+      cart: [
+        {
+          key: 'cartagena-mask-negro-M',
+          productId: 'prod-mask',
+          name: 'Cartagena Máscara Geométrica',
+          designId: 'cartagena-mask',
+          colorId: 'negro',
+          size: 'M',
+          price: 112000,
+          qty: 1
+        }
+      ],
+      favorites: ['prod-mask', 'prod-nativa', 'prod-palenquera'],
+      isAdminAuthenticated: false,
+      adminTab: 'products',
+      editingProductId: null,
+      editingModelId: null,
+      productForm: {
+        name: '',
+        designId: 'cartagena-mask',
+        collection: 'Colección Cartagena',
+        silhouettes: ['unisex', 'nuevos'],
+        tag: 'NUEVO LANZAMIENTO',
+        price: 110000,
+        defaultColor: 'negro',
+        defaultModel: 'male',
+        modelId: 'model-cartagena-male',
+        description: 'Camiseta YES de algodón peruano 100% de 200 gramos con estampado DTF original de alta definición.',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      },
+      modelForm: {
+        name: '',
+        gender: 'female',
+        role: 'Campaña Editorial YES · Cartagena',
+        bio: 'Modelo humano adulto fotografiado en campaña real de moda urbana YES.',
+        photoUrl: 'https://image.pollinations.ai/prompt/editorial%20fashion%20portrait%20of%20real%20adult%20woman%20in%20Cartagena%20colonial%20street%20with%20bougainvillea%20and%20wooden%20balcony%20wearing%20cream%20cotton%20tshirt%20and%20canvas%20tote%20bag%20natural%20lighting?width=900&height=1200&nologo=true',
+        featuredDesignId: 'nativa',
+        defaultColorId: 'negro'
+      }
+    };
+
+    products.forEach((p) => {
+      state.cardSelections[p.id] = { colorId: p.defaultColor, size: 'M' };
+    });
+
+    function formatCOP(val) {
+      return new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        maximumFractionDigits: 0
+      }).format(val);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function scrollToSection(event, sectionId) {
+      if (event) event.preventDefault();
+      document.getElementById('mobile-nav').classList.add('hidden');
+      const target = document.getElementById(sectionId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    }
+
+    function toggleModal(modalId, open) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      if (open) {
+        el.classList.remove('hidden');
+        if (modalId === 'cart-modal') renderCartDrawer();
+        if (modalId === 'favorites-modal') renderFavoritesDrawer();
+        if (modalId === 'account-modal') {
+          const count = state.cart.reduce((s, i) => s + i.qty, 0);
+          document.getElementById('account-summary-text').textContent =
+            `Acceso de cliente YES. Tienes ${state.favorites.length} favoritos y ${count} prendas en tu carrito.`;
+        }
+        if (modalId === 'admin-panel-modal') renderAdminPanel();
+        lucide.createIcons();
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    /**
+     * ======================================================================
+     * ILUSTRACIONES ORIGINALES DE AUTOR YES (SVG VECTORIAL LIMPIO)
+     * ======================================================================
+     */
+    function renderArtworkMarkup(designId, isDarkShirt = false, customImageUrl = null) {
+      if (designId === 'custom' && customImageUrl) {
+        return `<img src="${customImageUrl}" alt="Diseño original cargado" class="w-full h-full object-contain" />`;
+      }
+      const ink = isDarkShirt ? '#FAF8F5' : '#111111';
+      switch (designId) {
+        case 'cartagena-mask':
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <g fill="${ink}" font-size="24" font-weight="900" font-family="'Oswald', sans-serif">
+                <text x="58" y="168">CAR</text><text x="68" y="196">TA</text>
+                <text x="230" y="168">GE</text><text x="230" y="196">NA</text>
+              </g>
+              <path d="M108 118C128 96 192 96 212 118L204 134C186 118 134 118 116 134Z" fill="#E89A1C"/>
+              <path d="M114 108C136 86 184 86 206 108L200 120C180 104 140 104 120 120Z" fill="#1B7A8C"/>
+              <path d="M122 98C142 78 178 78 198 98L192 108C174 94 146 94 128 108Z" fill="#C85A32"/>
+              <g transform="translate(160, 102)">
+                <circle cx="0" cy="-7" r="6" fill="#1B7A8C"/><circle cx="7" cy="0" r="6" fill="#1B7A8C"/>
+                <circle cx="0" cy="7" r="6" fill="#1B7A8C"/><circle cx="-7" cy="0" r="6" fill="#1B7A8C"/>
+                <circle cx="0" cy="0" r="3" fill="#FAF8F5"/>
+              </g>
+              <path d="M112 132H160V268L130 248L112 198V132Z" fill="#F2B705"/>
+              <path d="M160 132H208V198L190 248L160 268V132Z" fill="#C85A32"/>
+              <rect x="116" y="182" width="28" height="22" fill="#1B7A8C"/>
+              <rect x="176" y="142" width="26" height="20" fill="#F2B705"/>
+              <path d="M118 158Q136 142 154 158Q136 172 118 158Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <circle cx="136" cy="158" r="6.5" fill="#111111"/>
+              <path d="M166 172Q184 158 202 172Q184 184 166 172Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+              <circle cx="184" cy="172" r="5" fill="#111111"/>
+              <path d="M160 132V212H148L160 132Z" fill="#111111"/>
+              <path d="M138 228Q160 216 182 228Q160 242 138 228Z" fill="#D95338" stroke="#111111" stroke-width="2"/>
+            </svg>`;
+        case 'nativa':
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <text x="160" y="64" text-anchor="middle" fill="${ink}" font-size="44" font-style="italic" font-weight="700" font-family="'Cormorant Garamond', Georgia, serif">nativa</text>
+              <path d="M114 134C114 114 132 102 154 102C176 102 192 116 192 138V184C192 208 174 224 152 224C130 224 114 208 114 184V134Z" fill="#C85A32"/>
+              <path d="M112 114C132 98 174 98 194 114L188 124C166 112 140 112 118 124Z" fill="#F2B705"/>
+              <path d="M126 94C144 82 168 82 184 94L176 104C160 96 146 96 132 104Z" fill="#1B7A8C"/>
+              <circle cx="110" cy="186" r="11" stroke="#F2B705" stroke-width="3.5"/>
+              <circle cx="195" cy="186" r="11" stroke="#F2B705" stroke-width="3.5"/>
+              <path d="M116 254C132 238 184 238 206 254L216 286H104L116 254Z" fill="#1B7A8C"/>
+            </svg>`;
+        case 'cartagena-skyline':
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <path d="M188 46L192 64H184L188 46Z" fill="${ink}"/>
+              <path d="M164 114C164 82 176 62 188 62C200 62 212 82 212 114H164Z" stroke="${ink}" stroke-width="5"/>
+              <rect x="162" y="122" width="52" height="58" stroke="${ink}" stroke-width="4.5"/>
+              <path d="M112 248C104 202 100 162 106 122" stroke="${ink}" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M106 122C80 108 58 114 44 132M106 122C128 106 148 106 162 118" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>
+              <text x="188" y="232" text-anchor="middle" fill="${ink}" font-size="42" font-style="italic" font-weight="700" font-family="'Cormorant Garamond', Georgia, serif" transform="rotate(-9 188 232)">Cartagena</text>
+            </svg>`;
+        case 'sol-mar-arena':
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <circle cx="174" cy="114" r="24" fill="#C85A32"/>
+              <circle cx="192" cy="162" r="14" stroke="#F2B705" stroke-width="4.5"/>
+              <text x="160" y="218" text-anchor="middle" fill="#F2B705" font-size="48" font-weight="900" font-family="'Oswald', sans-serif" letter-spacing="4">S O L</text>
+              <text x="160" y="256" text-anchor="middle" fill="#1B7A8C" font-size="44" font-weight="900" font-family="'Oswald', sans-serif" letter-spacing="3">MAR</text>
+              <text x="160" y="294" text-anchor="middle" fill="#EDE6DC" font-size="42" font-weight="900" font-family="'Oswald', sans-serif" letter-spacing="2">ARENA</text>
+            </svg>`;
+        case 'palenquera':
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <circle cx="182" cy="154" r="64" fill="#F2B705"/>
+              <path d="M56 226Q108 202 160 226T264 226V254H56Z" fill="#1B7A8C"/>
+              <ellipse cx="164" cy="116" rx="68" ry="16" fill="#C4B299"/>
+              <path d="M118 178C118 142 156 128 192 144V262H118V178Z" fill="#C85A32"/>
+              <circle cx="154" cy="204" r="13" stroke="#F2B705" stroke-width="4"/>
+            </svg>`;
+        case 'the-moon':
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <text x="160" y="64" text-anchor="middle" fill="${ink}" font-size="28" font-weight="900" font-family="'Oswald', sans-serif" letter-spacing="4">THE MOON</text>
+              <circle cx="160" cy="175" r="76" fill="#141416"/>
+              <circle cx="204" cy="166" r="22" fill="#C85A32"/>
+              <text x="160" y="292" text-anchor="middle" fill="${ink}" font-size="24" font-style="italic" font-weight="600" font-family="'Cormorant Garamond', Georgia, serif">is magic here</text>
+            </svg>`;
+        case 'winged-heart':
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <path d="M160 264L74 176C48 146 56 98 98 90C124 85 148 98 160 118C172 98 196 85 222 90C264 98 272 146 246 176L160 264Z" fill="#C85A32" stroke="#EDE6DC" stroke-width="4" stroke-dasharray="10 4"/>
+              <text x="160" y="170" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="900" font-family="'Oswald', sans-serif">FLY</text>
+              <text x="160" y="190" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" font-family="'Oswald', sans-serif">WHERE YOU</text>
+              <text x="160" y="210" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="900" font-family="'Oswald', sans-serif">FEEL ALIVE</text>
+            </svg>`;
+        case 'fearless':
+        default:
+          return `
+            <svg viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <rect x="76" y="72" width="168" height="192" fill="#141416" rx="4"/>
+              <path d="M84 88L160 80V254H84Z" fill="#E87A24"/>
+              <path d="M160 80L236 88V254H160Z" fill="#1B7A8C"/>
+              <polygon points="104,104 160,124 216,104 226,184 160,240 94,184" fill="#FAF8F5" stroke="#141416" stroke-width="3"/>
+              <ellipse cx="132" cy="158" rx="14" ry="8" fill="#141416"/><ellipse cx="188" cy="158" rx="14" ry="8" fill="#141416"/>
+              <text x="160" y="294" text-anchor="middle" fill="${ink}" font-size="24" font-weight="900" letter-spacing="8" font-family="'Oswald', sans-serif">FEARLESS</text>
+            </svg>`;
+      }
+    }
+
+    function renderModelGarmentHTML({
+      modelType = 'female',
+      viewSide = 'front',
+      shirtColor = SHIRT_COLORS[0],
+      designId = 'cartagena-mask',
+      customImageUrl = null,
+      customModelPhotoUrl = null,
+      size = 'M',
+      printScale = 1,
+      printOffsetY = 0,
+      aspectClass = 'aspect-[3/4]'
+    }) {
+      const isFemale = modelType === 'female';
+      const isBack = viewSide === 'back';
+      const sizeScale = { S: 0.96, M: 1.0, L: 1.04, XL: 1.08 }[size] || 1.0;
+
+      const mediaMap = {
+        'cartagena-mask': {
+          male: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photograph%20of%20real%20adult%20black%20man%20with%20short%20curly%20hair%20and%20light%20beard%20leaning%20against%20warm%20ochre%20colonial%20wall%20in%20Cartagena%20wearing%20charcoal%20black%20cotton%20tshirt%20natural%20sunlight%20realistic%20hands%20and%20fabric%20folds?width=900&height=1200&nologo=true',
+          female: 'https://image.pollinations.ai/prompt/editorial%20studio%20fashion%20photograph%20of%20real%20adult%20latina%20woman%20with%20dark%20tied%20hair%20and%20small%20gold%20hoop%20earrings%20wearing%20black%20crewneck%20tshirt%20and%20medium%20blue%20denim%20jeans%20against%20clean%20light%20gray%20studio%20backdrop%20natural%20skin%20texture%20no%20illustration?width=900&height=1200&nologo=true'
+        },
+        'nativa': {
+          male: 'https://image.pollinations.ai/prompt/editorial%20fashion%20campaign%20photo%20of%20real%20adult%20black%20man%20leaning%20against%20warm%20ochre%20wall%20in%20Cartagena%20wearing%20charcoal%20black%20crewneck%20tshirt%20with%20nativa%20multicolor%20afrocentric%20portrait%20print%20natural%20cotton%20texture?width=900&height=1200&nologo=true',
+          female: 'https://image.pollinations.ai/prompt/editorial%20fashion%20portrait%20of%20real%20adult%20woman%20in%20Cartagena%20colonial%20street%20with%20bougainvillea%20and%20wooden%20balcony%20wearing%20cream%20cotton%20tshirt%20and%20canvas%20tote%20bag%20natural%20lighting?width=900&height=1200&nologo=true'
+        },
+        'cartagena-skyline': {
+          male: 'https://image.pollinations.ai/prompt/editorial%20fashion%20campaign%20photo%20of%20real%20adult%20black%20man%20leaning%20against%20warm%20ochre%20wall%20in%20Cartagena%20wearing%20light%20oatmeal%20gray%20cotton%20tshirt%20with%20black%20Cartagena%20colonial%20dome%20and%20palm%20print%20natural%20fabric%20folds?width=900&height=1200&nologo=true',
+          female: 'https://image.pollinations.ai/prompt/editorial%20fashion%20portrait%20of%20real%20adult%20woman%20in%20Cartagena%20colonial%20street%20with%20wooden%20balcony%20wearing%20light%20cotton%20tshirt%20natural%20daylight%20realistic%20skin?width=900&height=1200&nologo=true'
+        },
+        'sol-mar-arena': {
+          female: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photo%20of%20real%20adult%20woman%20in%20Cartagena%20colonial%20street%20with%20bougainvillea%20and%20canvas%20tote%20bag%20wearing%20charcoal%20black%20cotton%20tshirt%20with%20sol%20mar%20arena%20hibiscus%20print%20natural%20light?width=900&height=1200&nologo=true',
+          male: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photo%20of%20real%20adult%20black%20man%20in%20Cartagena%20colonial%20street%20wearing%20charcoal%20black%20cotton%20tshirt%20natural%20sunlight%20realistic%20cotton%20folds?width=900&height=1200&nologo=true'
+        },
+        'palenquera': {
+          female: 'https://image.pollinations.ai/prompt/warm%20editorial%20portrait%20of%20real%20adult%20latina%20woman%20with%20long%20brown%20hair%20and%20gold%20hoop%20earrings%20seated%20against%20textured%20cream%20wall%20with%20green%20monstera%20leaf%20wearing%20black%20cotton%20tshirt%20and%20blue%20jeans%20natural%20sunlight?width=900&height=1200&nologo=true',
+          male: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photo%20of%20real%20adult%20black%20man%20in%20Cartagena%20colonial%20street%20wearing%20charcoal%20black%20cotton%20tshirt%20natural%20daylight%20real%20texture?width=900&height=1200&nologo=true'
+        },
+        'the-moon': {
+          female: 'https://image.pollinations.ai/prompt/editorial%20studio%20fashion%20photograph%20of%20real%20adult%20latina%20woman%20with%20tied%20dark%20hair%20and%20gold%20hoop%20earrings%20wearing%20white%20cotton%20tshirt%20and%20blue%20denim%20jeans%20against%20light%20gray%20backdrop%20natural%20lighting?width=900&height=1200&nologo=true',
+          male: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photo%20of%20real%20adult%20black%20man%20in%20Cartagena%20colonial%20street%20wearing%20white%20cotton%20tshirt%20natural%20daylight%20realistic%20fabric%20texture?width=900&height=1200&nologo=true'
+        },
+        'winged-heart': {
+          female: 'https://image.pollinations.ai/prompt/editorial%20studio%20fashion%20portrait%20of%20real%20adult%20woman%20with%20voluminous%20dark%20curly%20hair%20and%20gold%20hoop%20earrings%20smiling%20wearing%20black%20cotton%20tshirt%20and%20blue%20jeans%20against%20light%20gray%20studio%20backdrop?width=900&height=1200&nologo=true',
+          male: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photo%20of%20real%20adult%20black%20man%20in%20Cartagena%20colonial%20street%20wearing%20charcoal%20black%20cotton%20tshirt%20natural%20lighting?width=900&height=1200&nologo=true'
+        },
+        'fearless': {
+          male: 'https://image.pollinations.ai/prompt/editorial%20streetwear%20photo%20of%20real%20adult%20black%20man%20in%20Cartagena%20colonial%20street%20wearing%20charcoal%20black%20cotton%20tshirt%20natural%20lighting%20realistic%20hands%20and%20skin?width=900&height=1200&nologo=true',
+          female: 'https://image.pollinations.ai/prompt/warm%20editorial%20portrait%20of%20real%20adult%20latina%20woman%20with%20long%20brown%20hair%20in%20warm%20light%20wearing%20black%20cotton%20tshirt%20and%20denim%20jeans%20natural%20photography?width=900&height=1200&nologo=true'
+        }
+      };
+
+      const photoUrl =
+        customModelPhotoUrl ||
+        mediaMap[designId]?.[modelType] ||
+        (isFemale ? mediaMap['the-moon'].female : mediaMap['cartagena-mask'].male);
+
+      const toneFilter = {
+        negro: 'brightness(0.92) contrast(1.06)',
+        blanco: 'brightness(1.06) contrast(0.98)',
+        marfil: 'brightness(1.03) sepia(0.1)',
+        arena: 'brightness(0.97) sepia(0.2)',
+        gris: 'brightness(0.84) saturate(0.35)',
+        verde: 'brightness(0.75) hue-rotate(115deg) saturate(1.15)',
+        azul: 'brightness(0.72) hue-rotate(175deg) saturate(1.15)'
+      }[shirtColor.id] || 'none';
+
+      return `
+        <div class="relative w-full ${aspectClass} overflow-hidden select-none bg-[#FAF8F5]">
+          <img
+            src="${photoUrl}"
+            alt="Modelo ${isFemale ? 'femenino' : 'masculino'} YES"
+            loading="lazy"
+            style="filter: ${toneFilter}; transform: ${isBack ? 'scaleX(-1) ' : ''}scale(${sizeScale});"
+            class="w-full h-full object-cover object-top transition-all duration-300"
+          />
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(17,17,17,0.03) 0%, rgba(17,17,17,0.18) 100%);"></div>
+          ${
+            designId
+              ? `<div
+                  class="absolute z-20 left-1/2 pointer-events-none transition-all duration-200"
+                  style="
+                    top: calc(${isFemale ? '47%' : '45%'} + ${printOffsetY}px);
+                    width: ${isFemale ? '31%' : '34%'};
+                    height: ${isFemale ? '32%' : '35%'};
+                    transform: translate(-50%, 0%) scale(${printScale});
+                  "
+                >
+                  <div
+                    class="w-full h-full flex items-center justify-center relative"
+                    style="
+                      mix-blend-mode: ${shirtColor.isDark ? 'screen' : 'multiply'};
+                      opacity: ${shirtColor.isDark ? 0.94 : 0.9};
+                      transform: perspective(550px) rotateX(2.5deg);
+                    "
+                  >
+                    ${renderArtworkMarkup(designId, shirtColor.isDark, customImageUrl)}
+                    <div class="absolute inset-0 pointer-events-none" style="background: repeating-linear-gradient(175deg, rgba(0,0,0,0.05) 0px, rgba(255,255,255,0.04) 4px, rgba(0,0,0,0.06) 8px);"></div>
+                  </div>
+                </div>`
+              : ''
+          }
+        </div>`;
+    }
+
+    /**
+     * ======================================================================
+     * RENDERIZADO DE SECCIONES PRINCIPALES
+     * ======================================================================
+     */
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNavLinks = document.getElementById('mobile-nav-links');
+
+      desktopNav.innerHTML = NAV_LINKS.map(
+        (item) => `
+          <button
+            onclick="selectCollectionAndScroll('${item.filter}')"
+            class="font-brand text-[14px] font-bold tracking-[0.07em] uppercase text-[#111111] hover:text-[#C85A32] transition-colors py-1"
+          >
+            ${item.label}
+            ${item.badge ? `<span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-sans font-bold bg-[#C85A32] text-white">${item.badge}</span>` : ''}
+          </button>`
+      ).join('');
+
+      mobileNavLinks.innerHTML = NAV_LINKS.map(
+        (item) => `
+          <button
+            onclick="selectCollectionAndScroll('${item.filter}')"
+            class="text-left py-2 font-brand text-sm font-bold uppercase border-b border-black/10"
+          >
+            ${item.label}
+          </button>`
+      ).join('');
+    }
+
+    function selectCollectionAndScroll(col) {
+      state.selectedCollection = col;
+      renderFilters();
+      renderProductsGrid();
+      scrollToSection(null, 'tienda');
+    }
+
+    function renderHeroShowcase() {
+      document.getElementById('hero-showcase').innerHTML = `
+        <div class="border border-black/15 bg-white shadow-sm">
+          ${renderModelGarmentHTML({ modelType: 'male', shirtColor: SHIRT_COLORS[0], designId: 'cartagena-mask', size: 'L' })}
+          <div class="px-4 py-2.5 bg-white border-t border-black/10 flex items-center justify-between text-xs">
+            <span class="font-brand font-bold uppercase">Cartagena Máscara Geométrica</span>
+            <span class="text-black/60 font-semibold">Algodón 200g</span>
+          </div>
+        </div>
+        <div class="border border-black/15 bg-white shadow-sm sm:translate-y-6">
+          ${renderModelGarmentHTML({ modelType: 'female', shirtColor: SHIRT_COLORS[2], designId: 'the-moon', size: 'M' })}
+          <div class="px-4 py-2.5 bg-white border-t border-black/10 flex items-center justify-between text-xs">
+            <span class="font-brand font-bold uppercase">The Moon Is Magic Here</span>
+            <span class="text-black/60 font-semibold">DTF Original</span>
+          </div>
+        </div>`;
+    }
+
+    function renderCollectionsGrid() {
+      document.getElementById('collections-grid').innerHTML = COLLECTION_CARDS.map((col) => {
+        const colColor = SHIRT_COLORS.find((c) => c.id === col.colorId) || SHIRT_COLORS[0];
+        return `
+          <article class="group border border-black/12 hover:border-[#111111] bg-[#FAF8F5] flex flex-col justify-between transition-all">
+            <div>
+              <div class="border-b border-black/10 bg-white overflow-hidden">
+                ${renderModelGarmentHTML({ modelType: col.modelType, shirtColor: colColor, designId: col.designId })}
+              </div>
+              <div class="p-4 space-y-2">
+                <h3 class="font-brand text-xl font-bold uppercase">${col.name}</h3>
+                <p class="text-xs font-semibold text-[#1B7A8C]">${col.subtitle}</p>
+                <p class="text-xs text-black/70 leading-relaxed">${col.description}</p>
+              </div>
+            </div>
+            <div class="p-4 pt-0">
+              <button
+                onclick="selectCollectionAndScroll('${col.filterValue}')"
+                class="w-full py-2.5 bg-[#111111] group-hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>EXPLORAR COLECCIÓN</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderFilters() {
+      document.getElementById('collection-filters').innerHTML = COLLECTIONS.map(
+        (col) => `
+          <button
+            onclick="state.selectedCollection='${col}'; renderFilters(); renderProductsGrid();"
+            class="px-4 py-2 font-brand text-xs sm:text-sm font-bold tracking-[0.08em] uppercase border transition-all ${
+              state.selectedCollection === col
+                ? 'bg-[#111111] text-white border-[#111111]'
+                : 'bg-white text-[#111111] border-black/20 hover:border-black'
+            }"
+          >
+            ${col === 'Todos' ? 'TODAS LAS COLECCIONES' : col}
+          </button>`
+      ).join('');
+
+      document.getElementById('silhouette-filters').innerHTML = `
+        <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-black/60 mr-1">Categoría / Silueta:</span>
+        ${SILHOUETTE_FILTERS.map(
+          (sil) => `
+            <button
+              onclick="state.selectedSilhouette='${sil.id}'; renderFilters(); renderProductsGrid();"
+              class="px-3 py-1.5 text-xs font-bold border transition-colors ${
+                state.selectedSilhouette === sil.id
+                  ? 'bg-[#C85A32] text-white border-[#C85A32]'
+                  : 'bg-white text-[#111111] border-black/15 hover:border-black'
+              }"
+            >
+              ${sil.label}
+            </button>`
+        ).join('')}`;
+
+      document.getElementById('color-filters').innerHTML = `
+        <span class="text-[11px] font-bold uppercase text-black/60 flex items-center gap-1">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Color:
+        </span>
+        <button
+          onclick="state.selectedColorFilter='all'; renderFilters(); renderProductsGrid();"
+          class="px-2.5 py-1 text-[11px] font-bold uppercase border ${
+            state.selectedColorFilter === 'all' ? 'bg-black text-white border-black' : 'bg-[#FAF8F5] border-black/20'
+          }"
+        >
+          Todos
+        </button>
+        ${SHIRT_COLORS.map(
+          (c) => `
+            <button
+              onclick="state.selectedColorFilter='${c.id}'; renderFilters(); renderProductsGrid();"
+              title="${c.name}"
+              class="w-6 h-6 rounded-full border ${
+                state.selectedColorFilter === c.id ? 'ring-2 ring-offset-2 ring-[#C85A32] border-black' : 'border-black/30'
+              }"
+              style="background-color: ${c.hex};"
+            ></button>`
+        ).join('')}`;
+
+      document.getElementById('size-filters').innerHTML = `
+        <span class="text-[11px] font-bold uppercase text-black/60">Talla:</span>
+        ${['all', ...SIZES].map(
+          (sz) => `
+            <button
+              onclick="state.selectedSizeFilter='${sz}'; renderFilters(); renderProductsGrid();"
+              class="px-2.5 py-1 text-[11px] font-bold uppercase border ${
+                state.selectedSizeFilter === sz ? 'bg-black text-white border-black' : 'bg-[#FAF8F5] border-black/20'
+              }"
+            >
+              ${sz === 'all' ? 'Todas' : sz}
+            </button>`
+        ).join('')}`;
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      const dInput = document.getElementById('desktop-search-input');
+      const mInput = document.getElementById('mobile-search-input');
+      if (dInput && dInput.value !== val) dInput.value = val;
+      if (mInput && mInput.value !== val) mInput.value = val;
+
+      const clearBtn = document.getElementById('desktop-search-clear');
+      const searchIcon = document.getElementById('desktop-search-icon');
+      if (val.trim()) {
+        clearBtn.classList.remove('hidden');
+        searchIcon.classList.add('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+        searchIcon.classList.remove('hidden');
+      }
+      renderProductsGrid();
+    }
+
+    function clearSearch() {
+      handleSearchInput('');
+    }
+
+    function renderProductsGrid() {
+      const grid = document.getElementById('products-grid');
+      const filtered = products.filter((product) => {
+        const matchCol = state.selectedCollection === 'Todos' || product.collection === state.selectedCollection;
+        const matchSil = state.selectedSilhouette === 'all' || (product.silhouettes || []).includes(state.selectedSilhouette);
+        const sel = state.cardSelections[product.id] || { colorId: product.defaultColor, size: 'M' };
+        const matchColor = state.selectedColorFilter === 'all' || sel.colorId === state.selectedColorFilter;
+        const matchSize = state.selectedSizeFilter === 'all' || (product.availableSizes || SIZES).includes(state.selectedSizeFilter);
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          product.name.toLowerCase().includes(q) ||
+          product.collection.toLowerCase().includes(q) ||
+          product.description.toLowerCase().includes(q);
+        return matchCol && matchSil && matchColor && matchSize && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-black/15 p-12 text-center space-y-3">
+            <p class="font-brand text-xl uppercase">No encontramos prendas con esos filtros</p>
+            <button
+              onclick="resetAllCatalogFilters()"
+              class="px-5 py-2.5 bg-[#111111] text-white font-brand text-xs font-bold uppercase tracking-[0.14em]"
+            >
+              Restablecer filtros
+            </button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((product) => {
+          const sel = state.cardSelections[product.id] || { colorId: product.defaultColor, size: 'M' };
+          const prodColors =
+            product.availableColors && product.availableColors.length > 0
+              ? SHIRT_COLORS.filter((c) => product.availableColors.includes(c.id))
+              : SHIRT_COLORS;
+          const prodSizes = product.availableSizes && product.availableSizes.length > 0 ? product.availableSizes : SIZES;
+          const activeColor = prodColors.find((c) => c.id === sel.colorId) || prodColors[0] || SHIRT_COLORS[0];
+          const assignedModel = modelsList.find((m) => m.id === product.modelId);
+          const isFav = state.favorites.includes(product.id);
+          const isEditingPrice = state.editingPriceId === product.id;
+
+          return `
+            <article class="group bg-white border border-black/12 hover:border-[#111111] transition-all flex flex-col">
+              <div class="relative overflow-hidden bg-[#FAF8F5]">
+                ${renderModelGarmentHTML({
+                  modelType: assignedModel?.gender || product.defaultModel,
+                  shirtColor: activeColor,
+                  designId: product.designId,
+                  customImageUrl: product.customArtworkUrl || state.customImageUrl,
+                  customModelPhotoUrl: assignedModel?.photoUrl || null,
+                  size: sel.size
+                })}
+                <span class="absolute top-3 left-3 z-30 bg-[#111111] text-white text-[9px] font-bold tracking-[0.14em] uppercase px-2 py-1">
+                  ${product.tag}
+                </span>
+                <button
+                  onclick="toggleFavorite('${product.id}')"
+                  class="absolute top-3 right-3 z-30 w-8 h-8 rounded-full bg-white/95 border border-black/15 flex items-center justify-center"
+                  aria-label="Guardar en favoritos"
+                >
+                  <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'text-[#C85A32]' : 'text-[#111111]'}"></i>
+                </button>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#1B7A8C]">${product.collection}</span>
+                    ${
+                      isEditingPrice
+                        ? `<div class="flex items-center gap-1">
+                            <input
+                              type="number"
+                              value="${state.tempPriceValue}"
+                              oninput="state.tempPriceValue=this.value"
+                              onkeydown="if(event.key==='Enter') savePriceEdit('${product.id}')"
+                              class="w-20 px-1.5 py-0.5 text-xs font-bold border border-black"
+                            />
+                            <button onclick="savePriceEdit('${product.id}')" class="p-1 bg-black text-white">
+                              <i data-lucide="check" class="w-3 h-3"></i>
+                            </button>
+                          </div>`
+                        : `<button
+                            onclick="startPriceEdit('${product.id}')"
+                            class="inline-flex items-center gap-1 font-brand text-lg font-bold hover:text-[#C85A32]"
+                            title="Clic para editar precio"
+                          >
+                            <span>${formatCOP(product.price)}</span>
+                            <i data-lucide="edit-3" class="w-3 h-3 opacity-45"></i>
+                          </button>`
+                    }
+                  </div>
+                  <h3 class="font-brand text-lg font-bold uppercase mt-1 leading-tight">${product.name}</h3>
+                </div>
+
+                <div class="space-y-3 pt-2 border-t border-black/10">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase text-black/60">${activeColor.name}</span>
+                    <div class="flex items-center gap-1">
+                      ${prodColors
+                        .map(
+                          (c) => `
+                            <button
+                              onclick="setCardColor('${product.id}', '${c.id}')"
+                              title="${c.name}"
+                              class="w-4 h-4 rounded-full border ${
+                                c.id === sel.colorId ? 'ring-1 ring-offset-1 ring-black border-black' : 'border-black/25'
+                              }"
+                              style="background-color: ${c.hex};"
+                            ></button>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase text-black/60">Talla:</span>
+                    <div class="flex gap-1">
+                      ${prodSizes
+                        .map(
+                          (sz) => `
+                            <button
+                              onclick="setCardSize('${product.id}', '${sz}')"
+                              class="w-7 h-6 text-[10px] font-bold border ${
+                                sel.size === sz ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+                              }"
+                            >
+                              ${sz}
+                            </button>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-1.5 pt-1">
+                    <button
+                      onclick="addProductCardToCart('${product.id}')"
+                      class="w-full py-2.5 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.12em] uppercase transition-colors flex items-center justify-center gap-1.5"
+                    >
+                      <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                      <span>AÑADIR AL CARRITO</span>
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <button
+                        onclick="openProductDetailModal('${product.id}')"
+                        class="py-2 bg-[#FAF8F5] hover:bg-[#EDE6DC] text-[#111111] border border-black/15 font-brand text-[10px] font-bold tracking-[0.1em] uppercase transition-colors flex items-center justify-center gap-1"
+                      >
+                        <i data-lucide="eye" class="w-3 h-3"></i>
+                        <span>DETALLE</span>
+                      </button>
+                      <button
+                        onclick="openProductInStudio('${product.id}')"
+                        class="py-2 bg-[#FAF8F5] hover:bg-[#1B7A8C] text-[#111111] hover:text-white border border-black/15 font-brand text-[10px] font-bold tracking-[0.1em] uppercase transition-colors flex items-center justify-center gap-1"
+                      >
+                        <i data-lucide="sparkles" class="w-3 h-3"></i>
+                        <span>PROBAR</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    function resetAllCatalogFilters() {
+      state.selectedCollection = 'Todos';
+      state.selectedSilhouette = 'all';
+      state.selectedColorFilter = 'all';
+      state.selectedSizeFilter = 'all';
+      handleSearchInput('');
+      renderFilters();
+      renderProductsGrid();
+    }
+
+    function setCardColor(productId, colorId) {
+      const current = state.cardSelections[productId] || { colorId: 'negro', size: 'M' };
+      state.cardSelections[productId] = { ...current, colorId };
+      renderProductsGrid();
+    }
+
+    function setCardSize(productId, size) {
+      const current = state.cardSelections[productId] || { colorId: 'negro', size: 'M' };
+      state.cardSelections[productId] = { ...current, size };
+      renderProductsGrid();
+    }
+
+    function startPriceEdit(productId) {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod) return;
+      state.editingPriceId = productId;
+      state.tempPriceValue = String(prod.price);
+      renderProductsGrid();
+    }
+
+    function savePriceEdit(productId) {
+      const parsed = parseInt(String(state.tempPriceValue).replace(/\D/g, ''), 10);
+      if (!isNaN(parsed) && parsed > 0) {
+        products = products.map((p) => (p.id === productId ? { ...p, price: parsed } : p));
+        showToast('Precio actualizado');
+      }
+      state.editingPriceId = null;
+      renderProductsGrid();
+    }
+
+    /**
+     * ======================================================================
+     * PROBADOR VIRTUAL INTERACTIVO
+     * ======================================================================
+     */
+    function renderVirtualStudio() {
+      const designsGrid = document.getElementById('studio-designs-grid');
+      designsGrid.innerHTML = DESIGN_META.map(
+        (art) => `
+          <button
+            onclick="selectStudioDesign('${art.id}')"
+            class="p-2.5 border text-left transition-all flex items-center gap-2.5 ${
+              state.studioDesignId === art.id
+                ? 'bg-white border-[#111111] ring-2 ring-[#C85A32]'
+                : 'bg-white/80 border-black/15 hover:border-black'
+            }"
+          >
+            <div class="w-12 h-14 shrink-0 flex items-center justify-center bg-[#FAF8F5] p-1">
+              ${renderArtworkMarkup(art.id)}
+            </div>
+            <div class="min-w-0">
+              <p class="font-brand text-xs font-bold uppercase leading-tight truncate">${art.title}</p>
+              <p class="text-[10px] text-black/60 truncate">${art.collection}</p>
+            </div>
+          </button>`
+      ).join('');
+
+      const activeDesign =
+        state.studioDesignId === 'custom'
+          ? { id: 'custom', title: 'Diseño Original Cargado', price: 120000 }
+          : DESIGN_META.find((d) => d.id === state.studioDesignId) || DESIGN_META[0];
+      const activeColor = SHIRT_COLORS.find((c) => c.id === state.studioColorId) || SHIRT_COLORS[0];
+
+      document.getElementById('studio-selected-title').textContent = activeDesign.title;
+      document.getElementById('studio-selected-price').textContent = formatCOP(activeDesign.price);
+      document.getElementById('studio-color-name').textContent = activeColor.name;
+
+      document.getElementById('studio-model-male').className = `py-2 text-xs font-bold uppercase border ${
+        state.studioModel === 'male' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+      }`;
+      document.getElementById('studio-model-female').className = `py-2 text-xs font-bold uppercase border ${
+        state.studioModel === 'female' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+      }`;
+
+      document.getElementById('studio-view-front').className = `py-2 text-xs font-bold uppercase border ${
+        state.studioViewSide === 'front' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+      }`;
+      document.getElementById('studio-view-back').className = `py-2 text-xs font-bold uppercase border ${
+        state.studioViewSide === 'back' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+      }`;
+
+      document.getElementById('studio-color-swatches').innerHTML = SHIRT_COLORS.map(
+        (c) => `
+          <button
+            onclick="setStudioColor('${c.id}')"
+            title="${c.name}"
+            class="w-7 h-7 rounded-full border ${
+              c.id === state.studioColorId ? 'ring-2 ring-offset-2 ring-[#C85A32] border-black' : 'border-black/30'
+            }"
+            style="background-color: ${c.hex};"
+          ></button>`
+      ).join('');
+
+      document.getElementById('studio-size-buttons').innerHTML = SIZES.map(
+        (sz) => `
+          <button
+            onclick="setStudioSize('${sz}')"
+            class="py-1.5 text-xs font-bold uppercase border ${
+              state.studioSize === sz ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+            }"
+          >
+            ${sz}
+          </button>`
+      ).join('');
+
+      document.getElementById('studio-scale-label').textContent = `${Math.round(state.printScale * 100)}%`;
+      document.getElementById('studio-posy-label').textContent = `${state.printOffsetY}px`;
+
+      document.getElementById('studio-canvas-container').innerHTML = renderModelGarmentHTML({
+        modelType: state.studioModel,
+        viewSide: state.studioViewSide,
+        shirtColor: activeColor,
+        designId: state.studioDesignId,
+        customImageUrl: state.customImageUrl,
+        size: state.studioSize,
+        printScale: state.printScale,
+        printOffsetY: state.printOffsetY
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderFullscreenPreview() {
+      const activeColor = SHIRT_COLORS.find((c) => c.id === state.studioColorId) || SHIRT_COLORS[0];
+      document.getElementById('fullscreen-preview-body').innerHTML = renderModelGarmentHTML({
+        modelType: state.studioModel,
+        viewSide: state.studioViewSide,
+        shirtColor: activeColor,
+        designId: state.studioDesignId,
+        customImageUrl: state.customImageUrl,
+        size: state.studioSize,
+        printScale: state.printScale,
+        printOffsetY: state.printOffsetY
+      });
+    }
+
+    function selectStudioDesign(designId) {
+      state.studioDesignId = designId;
+      renderVirtualStudio();
+    }
+
+    function cycleStudioDesign() {
+      const idx = DESIGN_META.findIndex((d) => d.id === state.studioDesignId);
+      const next = DESIGN_META[(idx + 1) % DESIGN_META.length];
+      state.studioDesignId = next.id;
+      renderVirtualStudio();
+    }
+
+    function setStudioModel(gender) {
+      state.studioModel = gender;
+      renderVirtualStudio();
+    }
+
+    function setStudioViewSide(side) {
+      state.studioViewSide = side;
+      renderVirtualStudio();
+    }
+
+    function setStudioColor(colorId) {
+      state.studioColorId = colorId;
+      renderVirtualStudio();
+    }
+
+    function setStudioSize(size) {
+      state.studioSize = size;
+      renderVirtualStudio();
+    }
+
+    function setStudioPrintScale(val) {
+      state.printScale = val;
+      renderVirtualStudio();
+    }
+
+    function setStudioPrintPosY(val) {
+      state.printOffsetY = val;
+      renderVirtualStudio();
+    }
+
+    function handleCustomStudioUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.customImageUrl = ev.target.result;
+        state.studioDesignId = 'custom';
+        renderVirtualStudio();
+        showToast('Ilustración cargada en el Probador Virtual');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openProductInStudio(productId) {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod) return;
+      const sel = state.cardSelections[product.id] || { colorId: prod.defaultColor, size: 'M' };
+      const assignedModel = modelsList.find((m) => m.id === prod.modelId);
+      state.studioDesignId = prod.designId;
+      state.studioColorId = sel.colorId;
+      state.studioSize = sel.size;
+      state.studioModel = assignedModel?.gender || prod.defaultModel || 'female';
+      state.studioViewSide = 'front';
+      state.printScale = 1.0;
+      state.printOffsetY = 0;
+      renderVirtualStudio();
+      scrollToSection(null, 'probador-virtual');
+      showToast(`Cargado en Probador Virtual: ${prod.name}`);
+    }
+
+    function addStudioSelectionToCart() {
+      const design =
+        state.studioDesignId === 'custom'
+          ? { id: 'custom', title: 'Diseño Original Cargado', price: 120000 }
+          : DESIGN_META.find((d) => d.id === state.studioDesignId) || DESIGN_META[0];
+      addToCart({
+        productId: design.id,
+        name: design.title,
+        designId: design.id,
+        colorId: state.studioColorId,
+        size: state.studioSize,
+        price: design.price
+      });
+    }
+
+    /**
+     * ======================================================================
+     * GALERÍA DE MODELOS & IDENTIDAD ARTÍSTICA
+     * ======================================================================
+     */
+    function renderModelsGallery() {
+      document.getElementById('models-section-title').textContent = `MODELOS DE CAMPAÑA (${modelsList.length})`;
+      document.getElementById('models-gallery-grid').innerHTML = modelsList
+        .map((mdl) => {
+          const mdlColor = SHIRT_COLORS.find((c) => c.id === mdl.defaultColorId) || SHIRT_COLORS[0];
+          return `
+            <article class="border border-black/12 hover:border-[#111111] bg-white flex flex-col justify-between transition-all">
+              <div>
+                <div class="border-b border-black/10 bg-[#FAF8F5]">
+                  ${renderModelGarmentHTML({
+                    modelType: mdl.gender,
+                    shirtColor: mdlColor,
+                    designId: mdl.featuredDesignId || 'cartagena-mask',
+                    customModelPhotoUrl: mdl.photoUrl
+                  })}
+                </div>
+                <div class="p-4 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1B7A8C]">
+                      ${mdl.gender === 'female' ? 'Modelo Femenino' : 'Modelo Masculino'}
+                    </span>
+                    <span class="text-[10px] font-semibold text-black/55">${mdlColor.name}</span>
+                  </div>
+                  <h3 class="font-brand text-lg font-bold uppercase">${mdl.name}</h3>
+                  <p class="text-[11px] font-semibold text-black/80">${mdl.role}</p>
+                  <p class="text-xs text-black/65 leading-relaxed">${mdl.bio}</p>
+                </div>
+              </div>
+              <div class="p-4 pt-0">
+                <button
+                  onclick="applyModelToStudio('${mdl.id}')"
+                  class="w-full py-2.5 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.12em] uppercase transition-colors"
+                >
+                  PROBAR CON ESTE MODELO
+                </button>
+              </div>
+            </article>`;
+        })
+        .join('');
+    }
+
+    function applyModelToStudio(modelId) {
+      const mdl = modelsList.find((m) => m.id === modelId);
+      if (!mdl) return;
+      state.studioModel = mdl.gender;
+      if (mdl.featuredDesignId) state.studioDesignId = mdl.featuredDesignId;
+      if (mdl.defaultColorId) state.studioColorId = mdl.defaultColorId;
+      renderVirtualStudio();
+      scrollToSection(null, 'probador-virtual');
+      showToast(`Modelo ${mdl.name} activo en Probador Virtual`);
+    }
+
+    function renderArtworksShowcase() {
+      document.getElementById('artworks-showcase-grid').innerHTML = DESIGN_META.map(
+        (art) => `
+          <button
+            onclick="selectStudioDesign('${art.id}'); scrollToSection(event, 'probador-virtual');"
+            class="bg-[#FAF8F5] hover:bg-[#EDE6DC] border border-black/12 p-3 flex flex-col items-center justify-between transition-colors text-center"
+          >
+            <div class="w-20 h-24">${renderArtworkMarkup(art.id)}</div>
+            <span class="font-brand text-[11px] font-bold uppercase mt-2 leading-tight">${art.title}</span>
+          </button>`
+      ).join('');
+    }
+
+    /**
+     * ======================================================================
+     * DETALLE DE PRODUCTO, CARRITO Y FAVORITOS
+     * ======================================================================
+     */
+    function openProductDetailModal(productId, viewSide = 'front') {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod) return;
+      const sel = state.cardSelections[prod.id] || { colorId: prod.defaultColor, size: 'M' };
+      const assignedModel = modelsList.find((m) => m.id === prod.modelId);
+      const activeColor = SHIRT_COLORS.find((c) => c.id === sel.colorId) || SHIRT_COLORS[0];
+
+      document.getElementById('product-detail-content').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-6 bg-[#FAF8F5] border-b md:border-b-0 md:border-r border-black/10">
+            ${renderModelGarmentHTML({
+              modelType: assignedModel?.gender || prod.defaultModel,
+              viewSide,
+              shirtColor: activeColor,
+              designId: prod.designId,
+              customImageUrl: prod.customArtworkUrl || state.customImageUrl,
+              customModelPhotoUrl: assignedModel?.photoUrl || null,
+              size: sel.size
+            })}
+          </div>
+          <div class="md:col-span-6 p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1B7A8C]">${prod.collection}</span>
+                <button onclick="toggleModal('product-detail-modal', false)" aria-label="Cerrar detalle">
+                  <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+              </div>
+              <h3 class="font-brand text-3xl font-bold uppercase">${prod.name}</h3>
+              <p class="font-brand text-2xl font-bold text-[#C85A32]">${formatCOP(prod.price)}</p>
+              <p class="text-xs text-black/75 leading-relaxed">${prod.description}</p>
+
+              <div class="p-3 bg-[#FAF8F5] border border-black/10 text-xs space-y-1">
+                <p><strong>Material:</strong> 100% Algodón Peruano · 200 gramos</p>
+                <p><strong>Estampado:</strong> Original DTF de alta definición</p>
+              </div>
+
+              <div class="flex gap-2">
+                <button
+                  onclick="openProductDetailModal('${prod.id}', 'front')"
+                  class="flex-1 py-2 text-xs font-bold uppercase border ${
+                    viewSide === 'front' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+                  }"
+                >
+                  Vista Frontal
+                </button>
+                <button
+                  onclick="openProductDetailModal('${prod.id}', 'back')"
+                  class="flex-1 py-2 text-xs font-bold uppercase border ${
+                    viewSide === 'back' ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white border-black/20'
+                  }"
+                >
+                  Vista Posterior
+                </button>
+              </div>
+            </div>
+
+            <button
+              onclick="addProductCardToCart('${prod.id}'); toggleModal('product-detail-modal', false);"
+              class="w-full py-3.5 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase transition-colors"
+            >
+              AÑADIR AL CARRITO
+            </button>
+          </div>
+        </div>`;
+
+      toggleModal('product-detail-modal', true);
+      lucide.createIcons();
+    }
+
+    function addProductCardToCart(productId) {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod) return;
+      const sel = state.cardSelections[prod.id] || { colorId: prod.defaultColor, size: 'M' };
+      addToCart({
+        productId: prod.id,
+        name: prod.name,
+        designId: prod.designId,
+        colorId: sel.colorId,
+        size: sel.size,
+        price: prod.price
+      });
+    }
+
+    function addToCart({ productId, name, designId, colorId, size, price }) {
+      const key = `${designId}-${colorId}-${size}`;
+      const existing = state.cart.find((i) => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ key, productId, name, designId, colorId, size, price, qty: 1 });
+      }
+      updateHeaderBadges();
+      renderCartDrawer();
+      const colorName = SHIRT_COLORS.find((c) => c.id === colorId)?.name || colorId;
+      showToast(`Añadido al carrito: ${name} (${colorName} · Talla ${size})`);
+    }
+
+    function updateCartQty(key, delta) {
+      state.cart = state.cart
+        .map((item) => (item.key === key ? { ...item, qty: item.qty + delta } : item))
+        .filter((item) => item.qty > 0);
+      updateHeaderBadges();
+      renderCartDrawer();
+    }
+
+    function removeFromCart(key) {
+      state.cart = state.cart.filter((item) => item.key !== key);
+      updateHeaderBadges();
+      renderCartDrawer();
+    }
+
+    function toggleFavorite(productId) {
+      if (state.favorites.includes(productId)) {
+        state.favorites = state.favorites.filter((id) => id !== productId);
+      } else {
+        state.favorites.push(productId);
+      }
+      updateHeaderBadges();
+      renderProductsGrid();
+      renderFavoritesDrawer();
+    }
+
+    function updateHeaderBadges() {
+      const totalItems = state.cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById('cart-count-badge').textContent = totalItems;
+      document.getElementById('favorites-count-badge').textContent = state.favorites.length;
+    }
+
+    function buildWhatsAppOrderUrl() {
+      const subtotal = state.cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const lines = [
+        'Hola YES (WANT IT. OWN IT.), quiero solicitar mi pedido:',
+        '',
+        ...state.cart.map((item, idx) => {
+          const cName = SHIRT_COLORS.find((c) => c.id === item.colorId)?.name || item.colorId;
+          return `${idx + 1}. ${item.name} | ${cName} | Talla ${item.size} | Cant: ${item.qty} | ${formatCOP(item.price * item.qty)}`;
+        }),
+        '',
+        `Total: ${formatCOP(subtotal)}`
+      ];
+      return `https://wa.me/573001234567?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    function renderCartDrawer() {
+      const subtotal = state.cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      document.getElementById('cart-drawer-content').innerHTML = `
+        <div class="flex-1 overflow-y-auto space-y-4">
+          <div class="flex items-center justify-between border-b border-black/10 pb-3">
+            <h3 class="font-brand text-2xl font-bold uppercase">TU CARRITO</h3>
+            <button onclick="toggleModal('cart-modal', false)" aria-label="Cerrar carrito">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          ${
+            state.cart.length === 0
+              ? `<p class="text-xs text-black/60 py-10 text-center">Tu carrito está vacío.</p>`
+              : state.cart
+                  .map((item) => {
+                    const cObj = SHIRT_COLORS.find((c) => c.id === item.colorId);
+                    return `
+                      <div class="p-3 bg-[#FAF8F5] border border-black/12 flex items-center justify-between gap-3">
+                        <div>
+                          <h4 class="font-brand text-sm font-bold uppercase">${item.name}</h4>
+                          <p class="text-[11px] text-black/65">${cObj?.name || item.colorId} · Talla ${item.size}</p>
+                          <p class="text-xs font-bold text-[#C85A32] mt-1">${formatCOP(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          <button onclick="updateCartQty('${item.key}', -1)" class="w-6 h-6 border border-black/20 flex items-center justify-center">
+                            <i data-lucide="minus" class="w-3 h-3"></i>
+                          </button>
+                          <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                          <button onclick="updateCartQty('${item.key}', 1)" class="w-6 h-6 border border-black/20 flex items-center justify-center">
+                            <i data-lucide="plus" class="w-3 h-3"></i>
+                          </button>
+                          <button onclick="removeFromCart('${item.key}')" class="p-1 text-black/60 hover:text-[#C85A32]">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      </div>`;
+                  })
+                  .join('')
+          }
+        </div>
+        <div class="pt-4 border-t border-black/10 space-y-3">
+          <div class="flex items-center justify-between font-brand text-lg font-bold">
+            <span>TOTAL</span>
+            <span>${formatCOP(subtotal)}</span>
+          </div>
+          <a
+            href="${buildWhatsAppOrderUrl()}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 bg-[#1D6B52] hover:bg-[#111111] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 transition-colors"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>PEDIR POR WHATSAPP BUSINESS</span>
+          </a>
+        </div>`;
+      lucide.createIcons();
+    }
+
+    function renderFavoritesDrawer() {
+      const favProducts = products.filter((p) => state.favorites.includes(p.id));
+      document.getElementById('favorites-drawer-content').innerHTML = `
+        <div class="flex-1 overflow-y-auto space-y-4">
+          <div class="flex items-center justify-between border-b border-black/10 pb-3">
+            <h3 class="font-brand text-2xl font-bold uppercase">FAVORITOS (${favProducts.length})</h3>
+            <button onclick="toggleModal('favorites-modal', false)" aria-label="Cerrar favoritos">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          ${
+            favProducts.length === 0
+              ? `<p class="text-xs text-black/60 py-10 text-center">No has guardado prendas en favoritos.</p>`
+              : favProducts
+                  .map(
+                    (p) => `
+                      <div class="p-3 bg-[#FAF8F5] border border-black/12 flex items-center justify-between gap-3">
+                        <div>
+                          <h4 class="font-brand text-sm font-bold uppercase">${p.name}</h4>
+                          <p class="text-xs font-bold text-[#C85A32]">${formatCOP(p.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          <button
+                            onclick="addProductCardToCart('${p.id}'); toggleModal('favorites-modal', false);"
+                            class="px-2.5 py-1.5 bg-[#111111] text-white text-[10px] font-bold uppercase"
+                          >
+                            Añadir
+                          </button>
+                          <button
+                            onclick="toggleFavorite('${p.id}')"
+                            class="p-1.5 border border-black/20"
+                          >
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      </div>`
+                  )
+                  .join('')
+          }
+        </div>`;
+      lucide.createIcons();
+    }
+
+    /**
+     * ======================================================================
+     * USUARIO ADMINISTRADOR (CONTRASEÑA: Acua1609) — AGREGAR / EDITAR
+     * ======================================================================
+     */
+    function handleOpenAccountOrAdmin() {
+      if (state.isAdminAuthenticated) {
+        toggleModal('admin-panel-modal', true);
+      } else {
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-auth-error').classList.add('hidden');
+        toggleModal('admin-login-modal', true);
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 80);
+      }
+    }
+
+    function handleAdminLoginSubmit(event) {
+      event.preventDefault();
+      const inputVal = document.getElementById('admin-password-input').value;
+      if (inputVal === ADMIN_PASSCODE) {
+        state.isAdminAuthenticated = true;
+        toggleModal('admin-login-modal', false);
+        updateAdminHeaderUI();
+        toggleModal('admin-panel-modal', true);
+        showToast('Sesión de Administrador iniciada · YES');
+      } else {
+        document.getElementById('admin-auth-error').classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      state.isAdminAuthenticated = false;
+      updateAdminHeaderUI();
+      toggleModal('admin-panel-modal', false);
+      showToast('Sesión de Administrador cerrada');
+    }
+
+    function updateAdminHeaderUI() {
+      const btn = document.getElementById('admin-trigger-btn');
+      const badge = document.getElementById('admin-badge-label');
+      if (state.isAdminAuthenticated) {
+        btn.className = 'p-2 transition-colors flex items-center gap-1.5 border bg-[#111111] text-[#F2B705] border-[#111111]';
+        badge.classList.remove('hidden');
+        badge.classList.add('sm:inline');
+      } else {
+        btn.className = 'p-2 transition-colors flex items-center gap-1.5 border hover:bg-[#EDE6DC] border-transparent text-[#111111]';
+        badge.classList.add('hidden');
+        badge.classList.remove('sm:inline');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      state.adminTab = tabName;
+      const prodBtn = document.getElementById('admin-tab-products-btn');
+      const modBtn = document.getElementById('admin-tab-models-btn');
+
+      if (tabName === 'products') {
+        prodBtn.className = 'px-3.5 py-2 font-brand text-xs font-bold uppercase tracking-[0.1em] flex items-center gap-1.5 border bg-[#F2B705] text-[#111111] border-[#F2B705]';
+        modBtn.className = 'px-3.5 py-2 font-brand text-xs font-bold uppercase tracking-[0.1em] flex items-center gap-1.5 border bg-transparent text-white border-white/25 hover:border-white';
+      } else {
+        modBtn.className = 'px-3.5 py-2 font-brand text-xs font-bold uppercase tracking-[0.1em] flex items-center gap-1.5 border bg-[#F2B705] text-[#111111] border-[#F2B705]';
+        prodBtn.className = 'px-3.5 py-2 font-brand text-xs font-bold uppercase tracking-[0.1em] flex items-center gap-1.5 border bg-transparent text-white border-white/25 hover:border-white';
+      }
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      document.getElementById('admin-panel-counts').textContent =
+        `Gestión de productos (${products.length}) y modelos (${modelsList.length})`;
+
+      const body = document.getElementById('admin-panel-body');
+
+      if (state.adminTab === 'products') {
+        const pf = state.productForm;
+        body.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form onsubmit="handleAdminSaveProduct(event)" class="lg:col-span-7 bg-white border border-black/15 p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-black/10 pb-3">
+                <h4 class="font-brand text-lg font-bold uppercase">
+                  ${state.editingProductId ? 'EDITAR PRODUCTO' : 'AGREGAR NUEVO PRODUCTO'}
+                </h4>
+                ${
+                  state.editingProductId
+                    ? `<button type="button" onclick="resetAdminProductForm()" class="text-xs font-bold uppercase text-[#C85A32] underline">Cancelar edición</button>`
+                    : ''
+                }
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Nombre del producto</label>
+                  <input
+                    type="text"
+                    required
+                    value="${pf.name.replace(/"/g, '&quot;')}"
+                    oninput="state.productForm.name=this.value"
+                    placeholder="Ej. Cartagena Muralla Dorada"
+                    class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Precio (COP)</label>
+                  <input
+                    type="number"
+                    required
+                    min="1000"
+                    step="1000"
+                    value="${pf.price}"
+                    oninput="state.productForm.price=this.value"
+                    class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs font-bold"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Colección</label>
+                  <select onchange="state.productForm.collection=this.value" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">
+                    ${COLLECTIONS.filter((c) => c !== 'Todos')
+                      .map((col) => `<option value="${col}" ${pf.collection === col ? 'selected' : ''}>${col}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Etiqueta</label>
+                  <input
+                    type="text"
+                    value="${(pf.tag || '').replace(/"/g, '&quot;')}"
+                    oninput="state.productForm.tag=this.value"
+                    class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Ilustración Original YES</label>
+                  <select onchange="state.productForm.designId=this.value" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">
+                    ${DESIGN_META.map((d) => `<option value="${d.id}" ${pf.designId === d.id ? 'selected' : ''}>${d.title}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Modelo Asignado</label>
+                  <select onchange="handleAdminAssignModelToProduct(this.value)" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">
+                    ${modelsList
+                      .map(
+                        (m) =>
+                          `<option value="${m.id}" ${pf.modelId === m.id ? 'selected' : ''}>${m.name} (${
+                            m.gender === 'female' ? 'Femenino' : 'Masculino'
+                          })</option>`
+                      )
+                      .join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1">Ilustración personalizada (opcional)</label>
+                <div class="flex items-center gap-2">
+                  <input id="admin-prod-art-input" type="file" accept="image/*" onchange="handleAdminProductArtUpload(event)" class="hidden" />
+                  <button
+                    type="button"
+                    onclick="document.getElementById('admin-prod-art-input').click()"
+                    class="px-3 py-2 bg-[#FAF8F5] hover:bg-[#EDE6DC] border border-black/25 text-xs font-bold flex items-center gap-1.5"
+                  >
+                    <i data-lucide="upload" class="w-3.5 h-3.5 text-[#1B7A8C]"></i>
+                    <span>Subir Ilustración</span>
+                  </button>
+                  ${
+                    pf.customArtworkUrl
+                      ? `<button type="button" onclick="state.productForm.customArtworkUrl=null; renderAdminPanel();" class="text-xs text-[#C85A32] font-bold underline">Quitar imagen subida</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1">Descripción</label>
+                <textarea rows="2" oninput="state.productForm.description=this.value" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">${pf.description}</textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase transition-colors"
+              >
+                ${state.editingProductId ? 'GUARDAR CAMBIOS DEL PRODUCTO' : 'AGREGAR PRODUCTO AL CATÁLOGO'}
+              </button>
+            </form>
+
+            <div class="lg:col-span-5 bg-white border border-black/15 p-5 space-y-3">
+              <h4 class="font-brand text-lg font-bold uppercase border-b border-black/10 pb-3">CATÁLOGO ACTIVO (${products.length})</h4>
+              <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                ${products
+                  .map(
+                    (prod) => `
+                      <div class="p-3 bg-[#FAF8F5] border border-black/12 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                          <p class="text-[10px] font-bold uppercase text-[#1B7A8C]">${prod.collection}</p>
+                          <h5 class="font-brand text-sm font-bold uppercase truncate">${prod.name}</h5>
+                          <p class="text-xs font-bold text-[#C85A32]">${formatCOP(prod.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button onclick="selectAdminEditProduct('${prod.id}')" class="px-2.5 py-1.5 bg-[#111111] text-white text-[10px] font-bold uppercase">
+                            Editar
+                          </button>
+                          <button onclick="deleteAdminProduct('${prod.id}')" aria-label="Eliminar ${prod.name}" class="p-1.5 border border-black/20 hover:bg-[#C85A32] hover:text-white">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>`;
+      } else {
+        const mf = state.modelForm;
+        body.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form onsubmit="handleAdminSaveModel(event)" class="lg:col-span-7 bg-white border border-black/15 p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-black/10 pb-3">
+                <h4 class="font-brand text-lg font-bold uppercase">
+                  ${state.editingModelId ? 'EDITAR MODELO DE CAMPAÑA' : 'AGREGAR NUEVO MODELO'}
+                </h4>
+                ${
+                  state.editingModelId
+                    ? `<button type="button" onclick="resetAdminModelForm()" class="text-xs font-bold uppercase text-[#C85A32] underline">Cancelar edición</button>`
+                    : ''
+                }
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Nombre del Modelo</label>
+                  <input
+                    type="text"
+                    required
+                    value="${mf.name.replace(/"/g, '&quot;')}"
+                    oninput="state.modelForm.name=this.value"
+                    placeholder="Ej. Sebastián · Getsemaní"
+                    class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Género / Silueta</label>
+                  <select onchange="state.modelForm.gender=this.value" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">
+                    <option value="female" ${mf.gender === 'female' ? 'selected' : ''}>Femenino</option>
+                    <option value="male" ${mf.gender === 'male' ? 'selected' : ''}>Masculino</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Diseño Destacado</label>
+                  <select onchange="state.modelForm.featuredDesignId=this.value" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">
+                    ${DESIGN_META.map((d) => `<option value="${d.id}" ${mf.featuredDesignId === d.id ? 'selected' : ''}>${d.title}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase mb-1">Color Base de Camiseta</label>
+                  <select onchange="state.modelForm.defaultColorId=this.value" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">
+                    ${SHIRT_COLORS.map((c) => `<option value="${c.id}" ${mf.defaultColorId === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1">Rol o Campaña</label>
+                <input
+                  type="text"
+                  value="${(mf.role || '').replace(/"/g, '&quot;')}"
+                  oninput="state.modelForm.role=this.value"
+                  class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1">URL Fotografía o Subir Archivo</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    required
+                    value="${mf.photoUrl.replace(/"/g, '&quot;')}"
+                    oninput="state.modelForm.photoUrl=this.value"
+                    placeholder="https://..."
+                    class="flex-1 px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs"
+                  />
+                  <input id="admin-model-photo-input" type="file" accept="image/*" onchange="handleAdminModelPhotoUpload(event)" class="hidden" />
+                  <button
+                    type="button"
+                    onclick="document.getElementById('admin-model-photo-input').click()"
+                    class="px-3 py-2 bg-[#111111] text-white text-xs font-bold uppercase flex items-center justify-center gap-1.5 shrink-0"
+                  >
+                    <i data-lucide="camera" class="w-3.5 h-3.5 text-[#F2B705]"></i>
+                    <span>Subir Foto</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase mb-1">Nota Editorial</label>
+                <textarea rows="2" oninput="state.modelForm.bio=this.value" class="w-full px-3 py-2 border border-black/20 bg-[#FAF8F5] text-xs">${mf.bio}</textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3 bg-[#111111] hover:bg-[#C85A32] text-white font-brand text-xs font-bold tracking-[0.14em] uppercase transition-colors"
+              >
+                ${state.editingModelId ? 'GUARDAR CAMBIOS DEL MODELO' : 'AGREGAR MODELO A CAMPAÑA'}
+              </button>
+            </form>
+
+            <div class="lg:col-span-5 bg-white border border-black/15 p-5 space-y-3">
+              <h4 class="font-brand text-lg font-bold uppercase border-b border-black/10 pb-3">MODELOS ACTIVOS (${modelsList.length})</h4>
+              <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                ${modelsList
+                  .map(
+                    (mdl) => `
+                      <div class="p-3 bg-[#FAF8F5] border border-black/12 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <img src="${mdl.photoUrl}" alt="${mdl.name}" class="w-12 h-14 object-cover object-top border border-black/15 shrink-0" />
+                          <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase text-[#1B7A8C]">${mdl.gender === 'female' ? 'Femenino' : 'Masculino'}</p>
+                            <h5 class="font-brand text-sm font-bold uppercase truncate">${mdl.name}</h5>
+                            <p class="text-[11px] text-black/65 truncate">${mdl.role}</p>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button onclick="selectAdminEditModel('${mdl.id}')" class="px-2.5 py-1.5 bg-[#111111] text-white text-[10px] font-bold uppercase">
+                            Editar
+                          </button>
+                          <button onclick="deleteAdminModel('${mdl.id}')" aria-label="Eliminar ${mdl.name}" class="p-1.5 border border-black/20 hover:bg-[#C85A32] hover:text-white">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                          </button>
+                        </div>
+                      </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+      lucide.createIcons();
+    }
+
+    function handleAdminAssignModelToProduct(modelId) {
+      const mdl = modelsList.find((m) => m.id === modelId);
+      state.productForm.modelId = modelId;
+      if (mdl) state.productForm.defaultModel = mdl.gender;
+    }
+
+    function handleAdminProductArtUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.productForm.customArtworkUrl = ev.target.result;
+        renderAdminPanel();
+        showToast('Ilustración cargada para el producto');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function selectAdminEditProduct(prodId) {
+      const prod = products.find((p) => p.id === prodId);
+      if (!prod) return;
+      state.editingProductId = prod.id;
+      state.productForm = { ...prod };
+      renderAdminPanel();
+    }
+
+    function resetAdminProductForm() {
+      state.editingProductId = null;
+      state.productForm = {
+        name: '',
+        designId: 'cartagena-mask',
+        collection: 'Colección Cartagena',
+        silhouettes: ['unisex', 'nuevos'],
+        tag: 'NUEVO LANZAMIENTO',
+        price: 110000,
+        defaultColor: 'negro',
+        defaultModel: 'male',
+        modelId: modelsList[0]?.id || 'model-cartagena-male',
+        description: 'Camiseta YES de algodón peruano 100% de 200 gramos con estampado DTF original de alta definición.',
+        availableColors: SHIRT_COLORS.map((c) => c.id),
+        availableSizes: [...SIZES],
+        customArtworkUrl: null
+      };
+      renderAdminPanel();
+    }
+
+    function handleAdminSaveProduct(event) {
+      event.preventDefault();
+      const pf = state.productForm;
+      if (!pf.name.trim()) return;
+      const normalizedPrice = Math.max(1000, parseInt(String(pf.price).replace(/\D/g, ''), 10) || 98000);
+      const assignedModel = modelsList.find((m) => m.id === pf.modelId) || modelsList[0];
+
+      if (state.editingProductId) {
+        products = products.map((p) =>
+          p.id === state.editingProductId
+            ? {
+                ...p,
+                ...pf,
+                name: pf.name.trim(),
+                price: normalizedPrice,
+                defaultModel: assignedModel?.gender || pf.defaultModel
+              }
+            : p
+        );
+        showToast(`Producto actualizado: ${pf.name.trim()}`);
+      } else {
+        const newId = `prod-${Date.now()}`;
+        const newProduct = {
+          ...pf,
+          id: newId,
+          name: pf.name.trim(),
+          price: normalizedPrice,
+          defaultModel: assignedModel?.gender || pf.defaultModel
+        };
+        products = [newProduct, ...products];
+        state.cardSelections[newId] = { colorId: pf.defaultColor || 'negro', size: 'M' };
+        showToast(`Nuevo producto agregado: ${newProduct.name}`);
+      }
+
+      resetAdminProductForm();
+      renderProductsGrid();
+    }
+
+    function deleteAdminProduct(prodId) {
+      products = products.filter((p) => p.id !== prodId);
+      if (state.editingProductId === prodId) resetAdminProductForm();
+      renderAdminPanel();
+      renderProductsGrid();
+      showToast('Producto eliminado del catálogo');
+    }
+
+    function handleAdminModelPhotoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.modelForm.photoUrl = ev.target.result;
+        renderAdminPanel();
+        showToast('Fotografía de modelo cargada');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function selectAdminEditModel(mdlId) {
+      const mdl = modelsList.find((m) => m.id === mdlId);
+      if (!mdl) return;
+      state.editingModelId = mdl.id;
+      state.modelForm = { ...mdl };
+      renderAdminPanel();
+    }
+
+    function resetAdminModelForm() {
+      state.editingModelId = null;
+      state.modelForm = {
+        name: '',
+        gender: 'female',
+        role: 'Campaña Editorial YES · Cartagena',
+        bio: 'Modelo humano adulto fotografiado en campaña real de moda urbana YES.',
+        photoUrl: 'https://image.pollinations.ai/prompt/editorial%20fashion%20portrait%20of%20real%20adult%20woman%20in%20Cartagena%20colonial%20street%20with%20bougainvillea%20and%20wooden%20balcony%20wearing%20cream%20cotton%20tshirt%20and%20canvas%20tote%20bag%20natural%20lighting?width=900&height=1200&nologo=true',
+        featuredDesignId: 'nativa',
+        defaultColorId: 'negro'
+      };
+      renderAdminPanel();
+    }
+
+    function handleAdminSaveModel(event) {
+      event.preventDefault();
+      const mf = state.modelForm;
+      if (!mf.name.trim() || !mf.photoUrl.trim()) return;
+
+      if (state.editingModelId) {
+        modelsList = modelsList.map((m) =>
+          m.id === state.editingModelId ? { ...m, ...mf, name: mf.name.trim() } : m
+        );
+        showToast(`Modelo actualizado: ${mf.name.trim()}`);
+      } else {
+        const newModel = {
+          ...mf,
+          id: `model-${Date.now()}`,
+          name: mf.name.trim()
+        };
+        modelsList = [newModel, ...modelsList];
+        showToast(`Nuevo modelo agregado: ${newModel.name}`);
+      }
+
+      resetAdminModelForm();
+      renderModelsGallery();
+      renderProductsGrid();
+    }
+
+    function deleteAdminModel(mdlId) {
+      if (modelsList.length <= 1) {
+        showToast('Debe permanecer al menos un modelo activo');
+        return;
+      }
+      modelsList = modelsList.filter((m) => m.id !== mdlId);
+      if (state.editingModelId === mdlId) resetAdminModelForm();
+      renderAdminPanel();
+      renderModelsGallery();
+      showToast('Modelo eliminado de la galería');
+    }
+
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      document.getElementById('newsletter-feedback').classList.remove('hidden');
+      document.getElementById('newsletter-email-input').value = '';
+      showToast('Suscripción confirmada en YES');
+    }
+
+    /**
+     * ======================================================================
+     * INICIALIZACIÓN GENERAL DE LA PÁGINA HTML
+     * ======================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      document.getElementById('footer-whatsapp-link').href = buildWhatsAppOrderUrl();
+      renderNavigation();
+      renderHeroShowcase();
+      renderCollectionsGrid();
+      renderFilters();
+      renderProductsGrid();
+      renderVirtualStudio();
+      renderModelsGallery();
+      renderArtworksShowcase();
+      updateHeaderBadges();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
